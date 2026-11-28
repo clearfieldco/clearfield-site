@@ -272,6 +272,9 @@ h1,h2,h3,h4,summary,.s{text-wrap:balance}p,li,dd{text-wrap:pretty}.cnote{display
 .grow{padding:3px 0}
 .yt .os{display:none}
 .yt .t td,.yt .t th{padding-left:8px;padding-right:8px}
+
+/* Phones: the "Get your comps" bar sits at the end of the page instead of floating, so no browser bar can ever cover it. */
+@media (max-width:860px){main{padding-bottom:24px}.cta{position:static;box-shadow:none;border-top:1px solid #DCE4EF}.ctain{padding:16px 14px calc(16px + env(safe-area-inset-bottom))}}
 </style>
 <script src="/assets/analytics.js" async></script>
 </head>
