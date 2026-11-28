@@ -144,7 +144,7 @@ function confirmation(first, r, rec, email) {
     '',
     'I looked at ' + (r.website || 'your site') + '. [One specific, true line about their business.]',
     '',
-    "Good news: we have strong matches. Here's who I'd put next to you:",
+    "Good news: we have strong matches, each at your level or a step ahead. Here's who I'd put next to you:",
     '',
     '- Comp 1: [model], keeps about [$X] a month on [$Y] in sales, [N] years in',
   ];
@@ -171,7 +171,7 @@ function confirmation(first, r, rec, email) {
   }
   lines.push('',
     "Every package has our match guarantee: if a comp isn't in the niche and model you gave us, or is smaller than your business, tell us within 7 days and we'll replace it, or refund you if there's no closer match.",
-    '', "I'll hold these matches for you for 7 days.", '', SIGNATURE);
+    '', 'Any questions, just reply.', '', SIGNATURE);
   return lines.join('\n');
 }
 
@@ -299,20 +299,21 @@ function followUp(n, first, website, links, email) {
   const ledWithOne = main.indexOf(LINKS['One Comp']) === 0;
   if (n === 0) return [
     'Hi ' + first + ',', '',
-    "Quick one: is there a specific number you're trying to figure out? Ad spend, product cost, what to pay yourself? Tell me and I'll make sure the comps answer it.",
+    "Quick one: is there a specific number you're trying to figure out? Ad spend, product cost, what to pay yourself? Tell us and we'll make sure your comps answer it.",
     '', main ? 'Your link, if you\'re ready: ' + main : '', '', SIGNER].join('\n');
   if (n === 1) {
     const lines = ['Hi ' + first + ',', '',
-      'The question I get most: "How do I know these are real?"', '',
-      "Every comp is an actual business that has sold or been listed for sale, pulled from licensed data and partners who share with permission. Nothing is modeled or averaged. We can't show names (our agreements require that), but you get every line of their books. And if a comp doesn't match what you told us, we replace it.", ''];
+      'The question we hear most: "How do I know these are real?"', '',
+      'Every comp is the real P&L of a real business, from licensed data and private partners who share with permission. Nothing is modeled or averaged. We can\'t show names, because our agreements require that, but you get every line of their books, from gross sales down to net profit.', '',
+      "Each comp is in your niche and model, at your level or a step ahead. If one isn't, tell us within 7 days of delivery and we'll replace it, or refund you if there's no closer match.", ''];
     if (ledWithOne || !main || main.indexOf('invoice.stripe.com') !== -1) lines.push('Your link: ' + (main || one));
-    else lines.push("If $399 feels like a lot before you've seen one, start with your single closest match for $199. If it's useful, the $199 counts toward the other two: " + one);
+    else lines.push("If $399 feels like a lot before you've seen one, start with your single closest match for $199. If it's useful, the $199 counts toward the other two within 14 days: " + one);
     lines.push('', SIGNER);
     return lines.join('\n');
   }
   return ['Hi ' + first + ',', '',
-    "I haven't heard back, so I'll release the matches I set aside for " + (website || 'you') + ' today.', '',
-    'If the timing\'s off, no problem. Reply "later" and I\'ll check back in a month with fresh comps. If something about the offer didn\'t fit, I\'d honestly like to know what.',
+    "We haven't heard back, so this is our last note for now.", '',
+    'If the timing\'s off, no problem. Reply "later" and we\'ll check back in a month. If something about the offer didn\'t fit, we\'d like to know what.',
     '', SIGNER].join('\n');
 }
 
