@@ -24,6 +24,15 @@
   status = 301
   force = true
 
+# Netlify's default address serves the same pages. Send it to the real domain
+# so Google never indexes a duplicate copy of the site. Deploy previews and
+# branch deploys use other hostnames and are not affected.
+[[redirects]]
+  from = "https://clearfield-co.netlify.app/*"
+  to = "https://clearfieldcomps.com/:splat"
+  status = 301
+  force = true
+
 # The sample comp sheet is no longer public. Send old links to the gated demo.
 [[redirects]]
   from = "/sample.html"
