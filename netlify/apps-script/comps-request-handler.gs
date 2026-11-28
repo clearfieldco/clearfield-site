@@ -78,7 +78,7 @@ function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json({ ok: false, error: 'bad json' }); }
   const secret = PropertiesService.getScriptProperties().getProperty('SHARED_SECRET');
-  if (!secret || d.secret !== secret) return json({ ok: false, error: 'forbidden' });
+  if (!secret || !sameSecret(String(d.secret || ''), secret)) return json({ ok: false, error: 'forbidden' });
   const email = String(d.email || '').trim().toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ ok: false, error: 'bad email' });
 
@@ -104,8 +104,9 @@ function handleRequest(email, d) {
   GmailApp.createDraft(email, subject, confirmation(first, r, rec, email), { name: FROM_NAME });
 
   // 2. Log it.
-  sheet().appendRow([new Date(), r.name, email, r.website, r.revenue, r.niche, r.channel, r.pkg, rec,
-    '', '', '', '', '', '', '', '', '']);
+  // cell() stops a typed value like "=IMPORTXML(...)" from running as a formula in the sheet.
+  sheet().appendRow([new Date(), cell(r.name), cell(email), cell(r.website), cell(r.revenue), cell(r.niche),
+    cell(r.channel), cell(r.pkg), rec, '', '', '', '', '', '', '', '', '']);
   return { ok: true };
 }
 
@@ -116,7 +117,7 @@ function saveDetail(email, text) {
   const emailCol = COLUMNS.indexOf('Email'), wantCol = COLUMNS.indexOf('Wants to know');
   for (let i = rows.length - 1; i >= 1; i--) {
     if (String(rows[i][emailCol]).toLowerCase() === email) {
-      sh.getRange(i + 1, wantCol + 1).setValue(text);
+      sh.getRange(i + 1, wantCol + 1).setValue(cell(text));
       return { ok: true };
     }
   }
@@ -335,6 +336,17 @@ function sheet() {
   if (!id) throw new Error('Run setup() first');
   return SpreadsheetApp.openById(id).getSheetByName('Requests');
 }
+
+// Constant-time compare, so the secret can't be guessed one character at a time.
+function sameSecret(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+// Text typed by a visitor goes into the sheet as plain text, never as a formula.
+function cell(v) { const s = String(v == null ? '' : v); return /^[=+\-@\t\r]/.test(s) ? "'" + s : s; }
 
 function clean(v, max) { return String(v || '').replace(/[\r\n]+/g, ' ').trim().slice(0, max); }
 

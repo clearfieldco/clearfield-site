@@ -710,7 +710,7 @@ window.kitJoin=function(email,first){
   var b=new URLSearchParams({email_address:email});if(first)b.set('fields[first_name]',first);
   var call=fetch('https://app.kit.com/forms/10251951/subscriptions',{method:'POST',mode:'cors',headers:{'Accept':'application/json','Content-Type':'application/x-www-form-urlencoded'},body:b.toString()})
     .then(function(r){return r.json();})
-    .then(function(j){return (j&&j.status==='quarantined'&&j.url)?j.url:'';})
+    .then(function(j){return (j&&j.status==='quarantined'&&/^https:\/\/([a-z0-9-]+\.)*(convert)?kit\.com\//i.test(j.url||''))?j.url:'';})
     .catch(function(){return '';});
   var wait=new Promise(function(res){setTimeout(function(){res('');},6000);});
   return Promise.race([call,wait]);
