@@ -44,6 +44,17 @@
   to = "/demo.html"
   status = 301
 
+# Renamed article (Nov 28 2026).
+[[redirects]]
+  from = "/insights/amazon-fba-pl-benchmarks/*"
+  to = "/insights/amazon-fba-costs-sellers-miss/"
+  status = 301
+
+[[redirects]]
+  from = "/insights/amazon-fba-pl-benchmarks"
+  to = "/insights/amazon-fba-costs-sellers-miss/"
+  status = 301
+
 # Function source is not a page.
 [[redirects]]
   from = "/netlify/*"
