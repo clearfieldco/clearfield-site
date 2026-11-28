@@ -61,3 +61,4 @@ These numbers are not public, which is why the service exists.
 - [Shopify store profit margins: what a healthy P&L looks like](https://clearfieldcomps.com/insights/shopify-store-profit-margins/)
 - [Amazon FBA P&L benchmarks: where every dollar of sales goes](https://clearfieldcomps.com/insights/amazon-fba-pl-benchmarks/)
 - [What is SDE? How online businesses are valued when they sell](https://clearfieldcomps.com/insights/what-is-sde/)
+- [Understanding contribution margin](https://clearfieldcomps.com/insights/contribution-margin/)
