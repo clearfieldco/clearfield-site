@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incrementality Explained Simply for Online Stores | Clearfield</title>
+<meta name="description" content="What incrementality and incremental sales mean in plain terms, why ad platforms overstate results, how holdout and geo tests work, and what it means for your P&amp;L.">
+<link rel="canonical" href="https://clearfieldcomps.com/insights/incrementality/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#011543">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Clearfield &amp; Co.">
+<meta property="og:title" content="Incrementality Explained Simply for Online Stores | Clearfield">
+<meta property="og:description" content="What incrementality and incremental sales mean in plain terms, why ad platforms overstate results, how holdout and geo tests work, and what it means for your P&amp;L.">
+<meta property="og:url" content="https://clearfieldcomps.com/insights/incrementality/">
+<meta property="og:image" content="https://clearfieldcomps.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Incrementality Explained Simply for Online Stores | Clearfield">
+<meta name="twitter:description" content="What incrementality and incremental sales mean in plain terms, why ad platforms overstate results, how holdout and geo tests work, and what it means for your P&amp;L.">
+<meta name="twitter:image" content="https://clearfieldcomps.com/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Libre+Franklin:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="/assets/article.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://clearfieldcomps.com/insights/incrementality/#article",
+      "headline": "Incrementality Explained: Would That Sale Have Happened Anyway?",
+      "description": "What incrementality and incremental sales mean in plain terms, why ad platforms overstate results, how holdout and geo tests work, and what it means for your P&L.",
+      "url": "https://clearfieldcomps.com/insights/incrementality/",
+      "mainEntityOfPage": "https://clearfieldcomps.com/insights/incrementality/",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "inLanguage": "en-US",
+      "image": "https://clearfieldcomps.com/assets/og-image.png",
+      "wordCount": 991,
+      "author": {
+        "@id": "https://clearfieldcomps.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://clearfieldcomps.com/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://clearfieldcomps.com/insights/#blog"
+      },
+      "articleSection": "Marketing"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://clearfieldcomps.com/#organization",
+      "name": "Clearfield & Co.",
+      "url": "https://clearfieldcomps.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://clearfieldcomps.com/assets/clearfield-logo.png",
+        "width": 724,
+        "height": 543
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://clearfieldcomps.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://clearfieldcomps.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Incrementality Explained: Would That Sale Have Happened Anyway?",
+          "item": "https://clearfieldcomps.com/insights/incrementality/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://clearfieldcomps.com/insights/incrementality/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is incrementality in marketing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Incrementality is the share of sales that happened only because of a given ad, channel or promotion, meaning the customer wouldn’t have bought without it. It’s measured by comparing people who saw the marketing with similar people who didn’t."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between attribution and incrementality?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Attribution credits a sale to the ads a customer saw or clicked before buying. Incrementality asks whether the sale would have happened without them. Attributed results are usually higher, because they include customers who were going to buy anyway."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can a small online store test incrementality?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The simplest approach is to pause one channel for a few weeks, ideally in a stable season, and watch total sales and contribution margin. Larger stores can use the holdout or lift tests built into Meta and Google, or run geo tests across matched regions."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="lh"><div class="lh-in">
+<a class="lh-logo" href="/" aria-label="Clearfield &amp; Co. home"><picture><source srcset="/assets/clearfield-logo-tight-navy.webp" type="image/webp"><img width="629" height="132" decoding="async" src="/assets/clearfield-logo-tight-navy.png" alt="Clearfield &amp; Co. We help small business owners see the field clearly."></picture></a>
+<nav class="lh-nav" aria-label="Main"><a href="/insights/">Insights</a><a class="hide-sm" href="/#pricing">Pricing</a><a href="/#request">Get your comps</a></nav>
+</div></header>
+<div class="lh-rule" aria-hidden="true"></div>
+<main class="doc">
+<article>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/insights/">Insights</a><span aria-hidden="true">/</span>Marketing</nav>
+<h1>Incrementality, explained simply</h1>
+<p class="dek">One question sits under all the jargon: would that sale have happened anyway? Here’s how to answer it, and why your ad dashboards can’t.</p>
+<div class="byline"><span>By <strong>Clearfield &amp; Co. Research</strong></span><span><time datetime="2026-11-28">November 28, 2026</time></span><span>4 min read</span></div>
+<aside class="summary" aria-label="Key points"><p class="lbl">Key points</p><ul>
+<li>An incremental sale is one that happened only because of the ad, email or discount.</li>
+<li>Ad platforms report attributed sales, which include customers who were going to buy anyway.</li>
+<li>Compare people who saw the marketing with similar people who didn’t, then check the result against your P&amp;L.</li>
+</ul></aside>
+<div class="body">
+<p class="lead">If you’ve spoken with an agency, a measurement vendor or an ad platform rep this year, you’ve probably heard the word incrementality. It sounds technical, and it gets sold that way. The idea underneath it is simple, and it’s one every owner should understand, because it changes how you read every number your ad accounts report.</p>
+
+<h2>The question incrementality asks</h2>
+<p>Incrementality asks one thing: <strong>would this sale have happened anyway?</strong></p>
+<p>An incremental sale is one that only happened because of the ad, the email or the discount. Without it, the customer wouldn’t have bought. A sale that isn’t incremental is one the ad happened to touch, but the customer was coming regardless. They’d already decided, or they were on their way to your site, or they’d have searched for you by name.</p>
+<p>Think of a shop that hands a coupon to everyone who walks through the door. At the end of the month, every sale has a coupon attached. That doesn’t mean the coupons caused every sale. Most of those people walked in intending to buy.</p>
+
+<h2>Why ad platforms overstate what they do</h2>
+<p>Meta, Google and TikTok report attributed sales: purchases made by people who saw or clicked an ad within a set window. Attribution tells you the ad was <em>there</em>. It doesn’t tell you the ad <em>caused</em> the sale.</p>
+<p>Each platform also counts its own touch, so a customer who saw a Meta ad, clicked a Google brand search ad and then opened your email can be claimed by all three. Add up what each platform says it drove and you’ll often get more sales than you actually had.</p>
+<p>Some kinds of spend are especially prone to this:</p>
+<ul>
+<li><strong>Retargeting</strong> shows ads to people who already visited your site or added to cart. Many of them were going to buy.</li>
+<li><strong>Brand search</strong> pays for clicks from people who typed your name into Google. Your organic listing was usually right underneath.</li>
+<li><strong>Coupon and cashback affiliates</strong> often catch shoppers at checkout who were already buying and went looking for a code.</li>
+<li><strong>Discounts to existing customers</strong> can pull forward purchases they’d have made at full price a few weeks later.</li>
+</ul>
+<p>None of these is always wasted. They’re just the places where reported results and real results tend to drift furthest apart.</p>
+
+<h2>How it’s measured</h2>
+<p>The only reliable way to know what would have happened without the ad is to compare people who saw it with similar people who didn’t. That’s the whole method. The variations are mostly about how you split the groups.</p>
+<ul>
+<li><strong>Holdout or lift test.</strong> The platform randomly withholds ads from a slice of your audience and compares their purchases with everyone else’s. Meta and Google both offer versions of this.</li>
+<li><strong>Geo test.</strong> You turn ads off, or up, in a set of matched regions and leave the rest unchanged, then compare sales between them.</li>
+<li><strong>On/off test.</strong> You pause a channel for a few weeks and watch total sales. It’s the crudest version and easy to muddy with seasonality, but it costs nothing and it can be revealing.</li>
+<li><strong>Marketing mix modeling.</strong> A statistical model estimates each channel’s contribution from a long history of spend and sales. It needs more data and more expertise, and it’s mostly used by larger brands.</li>
+</ul>
+
+<h2>A worked example</h2>
+<p>Say a store spends $5,000 a month on Meta retargeting, and Meta reports $25,000 in sales from it, a 5x return. The owner runs a holdout test: half the retargeting audience sees ads, half doesn’t.</p>
+<div class="tbl"><table>
+<caption>Retargeting holdout test, one month</caption>
+<thead><tr><th>Group</th><th class="n">Sales</th></tr></thead>
+<tbody>
+<tr><td>Saw retargeting ads</td><td class="n">$25,000</td></tr>
+<tr><td>Held out, saw no ads</td><td class="n">$19,000</td></tr>
+<tr class="tot"><td>Incremental sales</td><td class="n">$6,000</td></tr>
+</tbody></table></div>
+<p>Only $6,000 of the $25,000 happened because of the ads. The rest would have come in anyway. The true, or incremental, return on ad spend is 1.2x, not 5x.</p>
+<p>Now run it through the P&amp;L. If the store’s <a href="/insights/contribution-margin/">contribution margin</a> before advertising is around 60%, $6,000 of incremental sales leaves about $3,600 to pay for $5,000 of ads. The campaign that looked like the best in the account is losing roughly $1,400 a month.</p>
+
+<h2>What to make of the push</h2>
+<p>Incrementality is a sound idea, and it’s worth taking seriously. It’s also being sold hard, often by companies whose product is the measurement. A few things are worth keeping in mind.</p>
+<p>Tests need enough volume to be meaningful. A store with a few hundred orders a month can run a holdout and get a result that’s mostly noise. At that size, a simple on/off test on one channel, read alongside your P&amp;L, is often more useful than a paid platform.</p>
+<p>Results change. A channel that was highly incremental last year can stop being so as your brand grows and more customers find you on their own. Retest every few months, not once.</p>
+<p>And the answer always comes back to the same place: your P&amp;L. If total sales and contribution margin don’t move when a channel is switched off, that channel wasn’t doing what its dashboard said. If they fall, it was. You don’t need sophisticated software to see that, only a clean set of monthly numbers and the discipline to compare them.</p>
+
+<h2>Common questions</h2>
+<h3>What is incrementality in marketing?</h3>
+<p>Incrementality is the share of sales that happened only because of a given ad, channel or promotion, meaning the customer wouldn’t have bought without it. It’s measured by comparing people who saw the marketing with similar people who didn’t.</p>
+<h3>What is the difference between attribution and incrementality?</h3>
+<p>Attribution credits a sale to the ads a customer saw or clicked before buying. Incrementality asks whether the sale would have happened without them. Attributed results are usually higher, because they include customers who were going to buy anyway.</p>
+<h3>How can a small online store test incrementality?</h3>
+<p>The simplest approach is to pause one channel for a few weeks, ideally in a stable season, and watch total sales and contribution margin. Larger stores can use the holdout or lift tests built into Meta and Google, or run geo tests across matched regions.</p>
+
+</div>
+<section class="closing" aria-label="Clearfield Comps">
+<p class="lbl">Clearfield Comps</p>
+<h2>See the real P&amp;L of a business like yours.</h2>
+<p>We match you with real businesses in your niche and model, close to your size, that sold in the last 12 to 18 months, and give you their last 12 months of P&amp;Ls, every line in dollars a month and as a share of sales. All we need is your website and monthly revenue.</p>
+<a class="btn" href="/#request">Get your comps <span aria-hidden="true">→</span></a>
+<p class="sm">Delivered within 24 hours. Matches confirmed before you pay.</p>
+</section>
+</article>
+<aside class="related" aria-label="More insights"><p class="lbl">More from Clearfield Insights</p><ul>
+<li><a href="/insights/shopify-store-profit-margins/">Shopify store profit margins: from gross sales to what you keep</a></li>
+<li><a href="/insights/amazon-fba-pl-benchmarks/">Amazon FBA P&amp;L benchmarks: where every dollar of sales goes</a></li>
+<li><a href="/insights/what-is-sde/">What is SDE? How online businesses are valued when they sell</a></li>
+<li><a href="/insights/contribution-margin/">Understanding contribution margin</a></li>
+</ul></aside>
+</main>
+<footer class="ft"><div class="ft-in"><span>© 2026 Clearfield &amp; Co. Clearfield Comps is a product of Clearfield &amp; Co.</span><span><a href="/">Home</a> · <a href="/insights/">Insights</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span></div></footer>
+</body>
+</html>

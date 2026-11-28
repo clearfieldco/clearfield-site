@@ -115,3 +115,5 @@ h1{font-weight:400;font-size:46px;line-height:1.14;letter-spacing:-.012em;color:
   .lh-rule{background:#000}
   body{color:#000}
 }
+.sources li{font-family:'Libre Franklin',Arial,sans-serif;font-size:14px !important;line-height:1.6 !important;color:var(--muted)}
+.body h2 + ul.sources{margin-top:0}
