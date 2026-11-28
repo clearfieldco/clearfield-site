@@ -131,7 +131,7 @@ table.t{width:100%;border-collapse:collapse}
 .srcleg{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .srcleg .src{margin-left:0;margin-right:4px}
 
-.wk-out{font-size:12px;color:#536985;padding:2px 0 2px 150px}
+.wk-out{font-size:13px;color:#536985;margin:4px 0 4px 14px;padding:4px 0 4px 12px;border-left:2px solid #DCE4EF}.wk-out span{font-weight:700;color:#011543}
 .wk{display:grid;grid-template-columns:140px minmax(0,1fr) 130px;gap:10px;align-items:center;padding:4px 0}
 .wk .wl{font-weight:600;color:#011543;font-size:13px}
 .wk .wt{background:#F5F7FA;height:14px;border-radius:2px;overflow:hidden}
@@ -141,7 +141,7 @@ table.t{width:100%;border-collapse:collapse}
 .wk .wv small{display:block;font-size:11px;font-weight:400;color:#536985}
 .wk-why{margin:14px 0 0;font-size:13.5px;line-height:21px;color:#17243A;border-top:1px solid #F5F7FA;padding-top:12px}
 .edu p{margin:0 0 10px;font-size:14px;line-height:22px;max-width:820px}.edu p:last-child{margin:0}
-@media (max-width:640px){.wk{grid-template-columns:100px minmax(0,1fr) 96px}.wk-out{padding-left:0}}
+@media (max-width:640px){.wk{grid-template-columns:100px minmax(0,1fr) 96px}.wk-out{margin-left:8px}}
 [data-view]{display:none}
 [data-view].on{display:block}
 
@@ -366,9 +366,10 @@ var $=function(q){return document.querySelector(q);};
 function walk(k){var q=C[k],p=q.pl,x=q.x,mo=q.mo,G=p.gross;
  var st=[['Gross sales',p.gross,null],['Net sales',100,['Discounts and refunds',p.disc]],['Gross profit',x.gp,['Product cost and shipping',x.cogs]],
   ['After advertising',x.gp-p.ads,['Advertising',p.ads]],['Net profit',x.net,['Payroll, fees and everything else',x.opex-p.ads]]];
- return '<div class="panel gap"><div class="ptop"><h2 class="s">From gross sales to net profit</h2><span>A typical month</span></div>'+
- st.map(function(r,i){return (r[2]?'<div class="wk-out">'+usdc(-mo*r[2][1]/100)+' '+r[2][0].toLowerCase()+'</div>':'')+
-  '<div class="wk'+(i===st.length-1?' end':'')+'"><span class="wl">'+r[0]+'</span><span class="wt"><i style="width:'+(r[1]/G*100).toFixed(1)+'%"></i></span><span class="wv n">'+usdc(mo*r[1]/100)+'<small>'+pc(r[1]/G*100)+' of gross</small></span></div>';}).join('')+
+ st=st.filter(function(r){return !r[2]||Math.round(mo*r[2][1]/1000)>0;});
+ return '<div class="panel gap"><div class="ptop"><h2 class="s">From sales to profit</h2><span>A typical month</span></div>'+
+ st.map(function(r,i){return (r[2]?'<div class="wk-out"><span>−</span> '+usdc(mo*r[2][1]/100)+' '+r[2][0].toLowerCase()+'</div>':'')+
+  '<div class="wk'+(i===st.length-1?' end':'')+'"><span class="wl">'+r[0]+'</span><span class="wt"><i style="width:'+(r[1]/G*100).toFixed(1)+'%"></i></span><span class="wv n">'+usdc(mo*r[1]/100)+'<small>'+(i?pc(r[1]/G*100)+' of gross sales':'&nbsp;')+'</small></span></div>';}).join('')+
  '<p class="wk-why">'+q.why+'</p></div>';}
 function rng(f,u){var v=K.map(function(k){return f(C[k]);}),a=Math.min.apply(null,v),b=Math.max.apply(null,v);return u?usdc(a)+' to '+usdc(b):pc(a)+' to '+pc(b);}
 function sameProfit(){
