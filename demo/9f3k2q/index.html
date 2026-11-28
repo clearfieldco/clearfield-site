@@ -131,6 +131,17 @@ table.t{width:100%;border-collapse:collapse}
 .srcleg{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .srcleg .src{margin-left:0;margin-right:4px}
 
+.wk-out{font-size:12px;color:#536985;padding:2px 0 2px 150px}
+.wk{display:grid;grid-template-columns:140px minmax(0,1fr) 130px;gap:10px;align-items:center;padding:4px 0}
+.wk .wl{font-weight:600;color:#011543;font-size:13px}
+.wk .wt{background:#F5F7FA;height:14px;border-radius:2px;overflow:hidden}
+.wk .wt i{display:block;height:14px;background:#7E91AA}
+.wk.end .wt i{background:#011543}
+.wk .wv{text-align:right;font-weight:700;color:#011543}
+.wk .wv small{display:block;font-size:11px;font-weight:400;color:#536985}
+.wk-why{margin:14px 0 0;font-size:13.5px;line-height:21px;color:#17243A;border-top:1px solid #F5F7FA;padding-top:12px}
+.edu p{margin:0 0 10px;font-size:14px;line-height:22px;max-width:820px}.edu p:last-child{margin:0}
+@media (max-width:640px){.wk{grid-template-columns:100px minmax(0,1fr) 96px}.wk-out{padding-left:0}}
 [data-view]{display:none}
 [data-view].on{display:block}
 
@@ -276,7 +287,7 @@ h1,h2,h3,h4,summary,.s{text-wrap:balance}p,li,dd{text-wrap:pretty}.cnote{display
 
 <div class="shell">
 <aside aria-label="Demo navigation">
-<div class="cohort"><b>Pet supplies</b>Online shops selling $50K to $100K a month</div>
+<div class="cohort"><b>Pet supplies</b>Online shops keeping $12K to $15K a month</div>
 <div class="lb" style="padding:4px 20px 6px">Business</div>
 <div class="cbtns" role="group" aria-label="Choose a business">
 <button class="cb" data-comp="A" aria-pressed="true">A</button>
@@ -326,15 +337,18 @@ var C={
 A:{title:'Pet food, sold by subscription',sales:'$55K to $65K',mo:60000,
  pl:{gross:106.0,disc:6.0,product:28.4,ship:10.4,ads:16.4,payroll:11.0,proc:2.6,platform:0.6,software:0.9,rent:1.2,prof:1.4,other:4.8,addbacks:9.5},
  ch:[['Website subscriptions',80,45.0],['Website one-time orders',20,28.0]],
- match:'DTC pet food, mostly subscriptions, about $60K a month, 4 to 6 years in'},
-B:{title:'Pet treats, sold through social media ads',sales:'$70K to $80K',mo:75000,
+ match:'DTC pet food, mostly subscriptions, keeps about $13K a month on $60K in sales, 4 to 6 years in',
+ why:'Most orders are repeat subscriptions, so the business doesn’t pay to win each sale again. Advertising stays the lowest of the three and discounts are small, so more of each dollar reaches net profit. It needs the least in sales to keep about the same as B and C.'},
+B:{title:'Pet treats, sold through social media ads',sales:'$130K to $150K',mo:140000,
  pl:{gross:108.5,disc:8.5,product:33.5,ship:12.5,ads:27.5,payroll:6.2,proc:2.9,platform:1.8,software:1.2,rent:0.4,prof:1.6,other:3.3,addbacks:12.0},
  ch:[['Website',85,24.0],['TikTok Shop',15,9.3]],
- match:'DTC pet treats, social ads plus TikTok Shop, about $75K a month, 2 to 3 years in'},
-C:{title:'Pet food, online and in local stores',sales:'$85K to $95K',mo:90000,
+ match:'DTC pet treats, social ads plus TikTok Shop, keeps about $13K a month on $140K in sales, 2 to 3 years in',
+ why:'Nearly every order is won through paid social, and first-time buyers need a discount to convert. Advertising takes more than a quarter of net sales and product costs run higher on treats. So B sells more than twice what A does and keeps a little less.'},
+C:{title:'Pet food, online and in local stores',sales:'$75K to $85K',mo:80000,
  pl:{gross:104.5,disc:4.5,product:31.0,ship:10.2,ads:21.0,payroll:9.4,proc:2.4,platform:1.1,software:1.1,rent:2.8,prof:1.0,other:2.4,addbacks:8.0},
  ch:[['Website',55,40.0],['Pet stores (wholesale)',45,27.3]],
- match:'Pet food, website plus wholesale to pet stores, about $90K a month, 6 to 8 years in'}
+ match:'Pet food, website plus wholesale to pet stores, keeps about $14K a month on $80K in sales, 6 to 8 years in',
+ why:'Almost half of sales go to pet stores at wholesale prices. Those orders earn less per bag but cost little to win, so advertising sits between A and B. Rent for a small warehouse is a real cost here, where the other two barely pay any.'}
 };
 var K=['A','B','C'];
 function calc(p){var cogs=p.product+p.ship,gp=100-cogs,fees=p.proc+p.platform+p.software,opex=p.ads+p.payroll+fees+p.rent+p.prof+p.other,net=gp-opex,cm=gp-p.ads-p.proc-p.platform;return {cogs:cogs,gp:gp,cm:cm,fees:fees,opex:opex,net:net,home:net+p.addbacks};}
@@ -347,6 +361,21 @@ function sgn(n){return (n>=0?'+':'-')+'$'+Math.round(Math.abs(n)).toLocaleString
 function pc(n){return (n<0?'-':'')+(Math.round(Math.abs(n)*10)/10).toFixed(1)+'%';}
 function cell(mo,v){return usdc(mo*v/100)+'<span class="sm">'+pc(v)+'<span class="os"> of net sales</span></span>';}
 var $=function(q){return document.querySelector(q);};
+// From gross sales to net profit, in dollars, for one comp.
+function walk(k){var q=C[k],p=q.pl,x=q.x,mo=q.mo,G=p.gross;
+ var st=[['Gross sales',p.gross,null],['Net sales',100,['Discounts and refunds',p.disc]],['Gross profit',x.gp,['Product cost and shipping',x.cogs]],
+  ['Contribution margin',x.cm,['Advertising and payment fees',p.ads+p.proc+p.platform]],['Net profit',x.net,['Payroll, software, rent and other costs',p.payroll+p.software+p.rent+p.prof+p.other]]];
+ return '<div class="panel gap"><div class="ptop"><h2 class="s">From gross sales to net profit</h2><span>A typical month</span></div>'+
+ st.map(function(r,i){return (r[2]?'<div class="wk-out">'+usdc(-mo*r[2][1]/100)+' '+r[2][0].toLowerCase()+'</div>':'')+
+  '<div class="wk'+(i===st.length-1?' end':'')+'"><span class="wl">'+r[0]+'</span><span class="wt"><i style="width:'+(r[1]/G*100).toFixed(1)+'%"></i></span><span class="wv n">'+usdc(mo*r[1]/100)+'<small>'+pc(r[1]/G*100)+' of gross</small></span></div>';}).join('')+
+ '<p class="wk-why">'+q.why+'</p></div>';}
+function rng(f,u){var v=K.map(function(k){return f(C[k]);}),a=Math.min.apply(null,v),b=Math.max.apply(null,v);return u?usdc(a)+' to '+usdc(b):pc(a)+' to '+pc(b);}
+function sameProfit(){
+ return '<div class="panel gap"><div class="ptop"><h2 class="s">Same profit, very different sales</h2></div><div class="edu">'+
+ '<p>These three businesses keep '+rng(function(q){return q.mo*q.x.net/100;},1)+' a month in net profit. To get there, they sell '+rng(function(q){return q.mo;},1)+' a month. B sells more than twice what A does and keeps a little less.</p>'+
+ '<p>Sales depend on how a business makes its money. A subscription brand sells to the same customers every month. A brand that wins each order through social ads pays for nearly every sale. A brand that sells to stores takes a lower price for bigger orders. Each model puts its costs in different places, so the top line can sit far apart while the bottom line lands close.</p>'+
+ '<p>Even inside one niche the ranges are wide. Across these three, advertising runs '+rng(function(q){return q.pl.ads;})+' of net sales, gross profit '+rng(function(q){return q.x.gp;})+' and net profit '+rng(function(q){return q.x.net;})+'. The market matters too: a product people reorder, a crowded category where every click is expensive and a seasonal one all push these numbers in different directions.</p>'+
+ '<p>That’s why we match on net profit. Businesses in the same niche that keep about the same each month face the same decisions, whatever their sales. Read each P&amp;L from the top to see where it gives money up.</p></div></div>';}
 function matchLine(k){return '<div class="match"><span class="mlb">Matched to you</span><span>'+C[k].match+'</span></div>';}
 
 var comp='A',view='pl';
@@ -431,7 +460,8 @@ function renderTable(){
  }).join('');
  gaps.sort(function(a,b){return b[5]-a[5];});
  var msg=gaps.length?gaps.slice(0,3).map(function(q){return '<div class="grow"><b>'+q[0]+'</b>: you '+pc(q[1])+' of net sales, comps '+pc(q[2])+' to '+pc(q[3])+'. That gap is worth <b>'+usd(q[5])+' a month</b> at your sales.</div>';}).join(''):'<div class="grow">Every cost is at or below the middle comp.</div>';
- box.innerHTML='<div class="callout gap">'+msg+'</div><div class="panel gap yt"><div class="ptop"><h2 class="s">You vs. the comps</h2><span>Gap is against the middle comp, in dollars a month at your sales</span></div><div class="scroll"><table class="t n"><thead><tr><th></th><th class="you">You</th>'+K.map(function(k){return '<th>'+k+'</th>';}).join('')+'<th>Range</th><th>Gap / month</th></tr></thead><tbody>'+body+
+ var np='<div class="grow">You keep <b>'+usd(y.net/100*I)+' a month</b> in net profit ('+pc(y.net)+' of net sales). A, B and C keep '+rng(function(q){return q.mo*q.x.net/100;},1)+' a month on sales of '+rng(function(q){return q.mo;},1)+'. Compare the percentages line by line to see where your money goes.</div>';
+ box.innerHTML='<div class="callout gap">'+np+msg+'</div><div class="panel gap yt"><div class="ptop"><h2 class="s">You vs. the comps</h2><span>Gap is against the middle comp, in dollars a month at your sales</span></div><div class="scroll"><table class="t n"><thead><tr><th></th><th class="you">You</th>'+K.map(function(k){return '<th>'+k+'</th>';}).join('')+'<th>Range</th><th>Gap / month</th></tr></thead><tbody>'+body+
  '</tbody></table></div></div>';
 }
 var SC={};
@@ -509,7 +539,7 @@ function R(){
    ['Owner’s pay',p.addbacks,'ind',function(q){return q.pl.addbacks;}],
    ['Owner’s pay + profit',x.home,'sub',function(q){return q.x.home;}]
   ];
-  html=matchLine(comp)+'<div class="panel gap"><div class="ptop"><h2 class="s">Profit and loss</h2><span>A typical month</span></div><div class="scroll"><table class="t n"><thead><tr><th></th><th>Per month</th><th>vs. '+oth.join(' and ')+'</th></tr></thead><tbody>'+
+  html=matchLine(comp)+walk(comp)+'<div class="panel gap"><div class="ptop"><h2 class="s">Profit and loss</h2><span>A typical month</span></div><div class="scroll"><table class="t n"><thead><tr><th></th><th>Per month</th><th>vs. '+oth.join(' and ')+'</th></tr></thead><tbody>'+
   rows.map(function(r){
    if(r[2]==='hd')return '<tr><td colspan="3" style="font-weight:700;color:#536985;font-size:11px;letter-spacing:0.07em;text-transform:uppercase;padding-top:18px">'+r[0]+'</td></tr>';
    var v='';
@@ -519,11 +549,11 @@ function R(){
  }
  if(view==='compare'){
   $('#title').textContent='The three businesses, side by side';$('#subtitle').textContent='A typical month for each';
-  var lines=[['Net sales',function(q){return 100;}],['Cost of goods sold',function(q){return q.x.cogs;}],['Gross profit',function(q){return q.x.gp;},1],['Advertising',function(q){return q.pl.ads;}],['Contribution margin (after product, shipping, fees &amp; ads)',function(q){return q.x.cm;},1],['Payroll and contractors',function(q){return q.pl.payroll;}],['Fees and software',function(q){return q.x.fees;}],['Net profit',function(q){return q.x.net;},1],['Owner’s pay + profit',function(q){return q.x.home;},1]];
+  var lines=[['Gross sales',function(q){return q.pl.gross;}],['Net sales',function(q){return 100;},1],['Cost of goods sold',function(q){return q.x.cogs;}],['Gross profit',function(q){return q.x.gp;},1],['Advertising',function(q){return q.pl.ads;}],['Contribution margin (after product, shipping, fees &amp; ads)',function(q){return q.x.cm;},1],['Payroll and contractors',function(q){return q.pl.payroll;}],['Fees and software',function(q){return q.x.fees;}],['Net profit',function(q){return q.x.net;},1],['Owner’s pay + profit',function(q){return q.x.home;},1]];
   html='<div class="panel">'+K.map(function(k){return '<div class="mrow"><b>'+k+'</b><span>'+C[k].match+'</span></div>';}).join('')+'</div>'+
   '<div class="panel gap"><div class="scroll"><table class="t n"><thead><tr><th></th>'+K.map(function(k){return '<th>'+k+'</th>';}).join('')+'</tr></thead><tbody>'+
   lines.map(function(l){return '<tr'+(l[2]?' class="sub"':'')+'><td>'+l[0]+'</td>'+K.map(function(k){var q=C[k];return '<td>'+cell(q.mo,l[1](q))+'</td>';}).join('')+'</tr>';}).join('')+
-  '</tbody></table></div></div>'+
+  '</tbody></table></div></div>'+sameProfit()+
   '<div class="panel gap"><div class="ptop"><h2 class="s">Contribution margin by channel</h2></div><div class="scroll"><table class="t n"><thead><tr><th></th><th style="text-align:left">Channel</th><th>Share of net sales</th><th>Contribution margin</th></tr></thead><tbody>'+
   K.map(function(k){return C[k].ch.map(function(r,i){return '<tr><td>'+(i?'':'<b>'+k+'</b>')+'</td><td style="text-align:left">'+r[0]+'</td><td>'+r[1]+'%</td><td style="font-weight:600">'+pc(r[2])+'</td></tr>';}).join('');}).join('')+
   '</tbody></table></div></div>';

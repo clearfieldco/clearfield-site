@@ -59,9 +59,10 @@ const LINKS = {
   'Three Comps + Calculator': 'https://buy.stripe.com/bJebJ3b3PekS4Vhd9aeAg01',
 };
 
+// 'Monthly profit' is last so existing sheets keep their columns: add that header to row 1 by hand.
 const COLUMNS = ['Received', 'Name', 'Email', 'Website', 'Monthly revenue', 'What they sell',
   'Where they sell', 'Package chosen', 'Recommended', 'Wants to know', 'Confirmation sent',
-  'Follow-up 1', 'Follow-up 2', 'Follow-up 3', 'Paid', 'Package paid', 'Amount', 'Outcome / objection'];
+  'Follow-up 1', 'Follow-up 2', 'Follow-up 3', 'Paid', 'Package paid', 'Amount', 'Outcome / objection', 'Monthly profit'];
 
 function setup() {
   const ss = SpreadsheetApp.create('Comps requests');
@@ -94,7 +95,7 @@ function doPost(e) {
 
 function handleRequest(email, d) {
   const r = {
-    name: clean(d.name, 80), website: clean(d.website, 200), revenue: clean(d.monthly_revenue, 40),
+    name: clean(d.name, 80), website: clean(d.website, 200), revenue: clean(d.monthly_revenue, 40), profit: clean(d.monthly_profit, 40) || 'Not given',
     niche: clean(d.niche, 120), channel: clean(d.sales_channel, 80), pkg: clean(d.package, 40) || 'Not sure yet',
   };
   const first = (r.name.split(/\s+/)[0] || 'there');
@@ -106,7 +107,7 @@ function handleRequest(email, d) {
   // 2. Log it.
   // cell() stops a typed value like "=IMPORTXML(...)" from running as a formula in the sheet.
   sheet().appendRow([new Date(), cell(r.name), cell(email), cell(r.website), cell(r.revenue), cell(r.niche),
-    cell(r.channel), cell(r.pkg), rec, '', '', '', '', '', '', '', '', '']);
+    cell(r.channel), cell(r.pkg), rec, '', '', '', '', '', '', '', '', '', cell(r.profit)]);
   return { ok: true };
 }
 
@@ -145,7 +146,7 @@ function confirmation(first, r, rec, email) {
     '',
     "Good news: we have strong matches. Here's who I'd put next to you:",
     '',
-    '- Comp 1: [model], [$X to $Y] a month, [N] years in, [sold / listed in 2026]',
+    '- Comp 1: [model], keeps about [$X] a month on [$Y] in sales, [N] years in, [sold / listed in 2026]',
   ];
   if (rec !== 'One Comp') lines.push('- Comp 2: [...]', '- Comp 3: [...]');
   lines.push('', '[One true hook from the comps, no exact figures.]', '');
