@@ -47,6 +47,15 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    # Security headers (pre-launch audit, Nov 28 2026).
+    # HSTS: browsers only ever use HTTPS for this site.
+    Strict-Transport-Security = "max-age=31536000"
+    # No other site can put these pages in a frame (stops clickjacking).
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    # Only our own files, Google Fonts and the Kit sign-up call may load.
+    # Inline scripts are allowed because every page uses them; everything else is locked down.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://app.kit.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
 
 [[headers]]
   for = "/thanks.html"
