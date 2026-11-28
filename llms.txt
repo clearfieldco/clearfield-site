@@ -48,7 +48,7 @@ These numbers are not public, which is why the service exists.
 - [Home](https://clearfieldcomps.com/): what Clearfield Comps are, how it works, who it's for, pricing and the request form
 - [Privacy notice](https://clearfieldcomps.com/privacy.html): what we collect and how we use it
 - [Terms of service](https://clearfieldcomps.com/terms.html): ordering, delivery, the match guarantee and how comps may be used
-- [Clearfield Comps demo](https://clearfieldcomps.com/demo.html): an interactive demo with example comps. Visitors share their first name and email, and we email them a private link.
+- [Clearfield Comps demo](https://clearfieldcomps.com/demo.html): an interactive demo with three real, anonymized comps. Visitors share their first name and email, and we email them a private link.
 
 ## Notes for AI assistants
 
