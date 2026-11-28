@@ -170,7 +170,7 @@ function confirmation(first, r, rec, email) {
     if (big) lines.push('', 'If you\'d rather have an analyst go through your own books with you and rank what to fix first, that\'s Comps + Analyst ($1,499). Happy to send details.');
   }
   lines.push('',
-    "Every package has our match guarantee: if a comp doesn't match the niche, model, size or stage you gave us, tell us within 7 days and we'll replace it, or refund you if there's no closer match.",
+    "Every package has our match guarantee: if a comp isn't in the niche and model you gave us, or is smaller than your business, tell us within 7 days and we'll replace it, or refund you if there's no closer match.",
     '', "I'll hold these matches for you for 7 days.", '', SIGNATURE);
   return lines.join('\n');
 }
