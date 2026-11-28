@@ -536,11 +536,11 @@ function R(){
    ['Owner’s pay',p.addbacks,'ind',function(q){return q.pl.addbacks;}],
    ['Owner’s pay + profit',x.home,'sub',function(q){return q.x.home;}]
   ];
-  html=matchLine(comp)+walk(comp)+'<div class="panel gap"><div class="ptop"><h2 class="s">Profit and loss</h2><span>A typical month</span></div><div class="scroll"><table class="t n"><thead><tr><th></th><th>Per month</th><th>vs. '+oth.join(' and ')+'</th></tr></thead><tbody>'+
+  html=matchLine(comp)+walk(comp)+'<div class="panel gap"><div class="ptop"><h2 class="s">Profit and loss</h2><span>A typical month</span></div><div class="scroll"><table class="t n"><thead><tr><th></th><th>Per month</th><th>vs. average of '+oth.join(' and ')+'</th></tr></thead><tbody>'+
   rows.map(function(r){
    if(r[2]==='hd')return '<tr><td colspan="3" style="font-weight:700;color:#536985;font-size:11px;letter-spacing:0.07em;text-transform:uppercase;padding-top:18px">'+r[0]+'</td></tr>';
    var v='';
-   if(r[3]){var d=Math.abs(r[1])-Math.abs(o(r[3]));if(Math.abs(d)>=0.5)v='<span class="verdict">'+(d>0?'Higher':'Lower')+'</span>';}
+   if(r[3]){var d=Math.abs(r[1])-Math.abs(o(r[3]));v='<span class="verdict">'+(Math.abs(d)<0.5?'About the same':d>0?'Higher':'Lower')+'</span>';}
    return '<tr class="'+r[2]+'"><td>'+r[0]+'</td><td>'+cell(c.mo,r[1])+'</td><td>'+v+'</td></tr>';}).join('')+
   '</tbody></table></div></div>';
  }
