@@ -272,6 +272,44 @@ h1,h2,h3,h4,summary,.s{text-wrap:balance}p,li,dd{text-wrap:pretty}.cnote{display
 .grow{padding:3px 0}
 .yt .os{display:none}
 .yt .t td,.yt .t th{padding-left:8px;padding-right:8px}
+
+/* v2: one fixed layout for every page, plain summary, contribution margin */
+.head{display:block}
+.hact{margin-top:14px}
+.hdrow{font-weight:700;color:#536985;font-size:11px;letter-spacing:0.07em;text-transform:uppercase;padding-top:18px !important}
+.t tr.cmr td{background:#EEF2F7}
+.thsub{display:block;font-size:10.5px;letter-spacing:0;text-transform:none;font-weight:500;color:#536985;white-space:normal;max-width:130px;margin-left:auto}
+.t th.md,.t td.md{background:#FAFBFC}
+.t td.vs{font-weight:600;color:#536985}
+.t td.vs.more{color:#011543;font-weight:700}
+.cmx{margin:14px 0 0;padding:12px 14px;background:#F5F7FA;border-radius:4px;font-size:13.5px;line-height:21px;color:#17243A}
+.cmx b{color:#011543}
+.wk.cmk .wl{color:#011543}
+.sbar.big{height:16px;margin:4px 0 10px}
+.legend-row b{color:#011543}
+.glance .gk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.glance .gk div{border:1px solid #DCE4EF;border-radius:6px;padding:12px 14px}
+.glance .gk label{display:block;font-size:12px;color:#536985}
+.glance .gk strong{display:block;font-family:'Libre Caslon Text',Georgia,serif;font-weight:600;font-size:26px;line-height:34px;color:#011543}
+.glance .gk small{display:block;font-size:11.5px;color:#536985}
+.gsay{margin:14px 0 0;font-size:14.5px;line-height:22px;color:#17243A}.gsay b{color:#011543}
+.gbar{display:grid;grid-template-columns:210px minmax(0,1fr) 56px;gap:12px;align-items:center;font-size:13px;padding:4px 0;color:#536985}
+.gbar .tr{background:#F5F7FA;height:12px;border-radius:2px;overflow:hidden}.gbar .tr i{display:block;height:12px;background:#7E91AA}
+.gbar b{text-align:right;color:#011543}
+.gbar.me{color:#011543;font-weight:700}.gbar.me .tr i{background:#011543}
+.ygrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 20px}
+.ycol{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ygrp{gap:8px}
+.yf input{min-height:36px}
+.yhint{margin:2px 0 0;font-size:12px;line-height:18px;color:#536985}
+.callout .lb{margin-bottom:6px}
+.callout.fa{border-left:3px solid #011543}
+.callout.fl{border-left:3px solid #7E91AA}
+.grow.sm2{margin-top:6px;font-size:12.5px;line-height:19px;color:#536985}
+.g2e.gap{margin-top:16px}
+@media (max-width:1100px){.ygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.glance .gk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.ygrid{grid-template-columns:minmax(0,1fr)}.gbar{grid-template-columns:118px minmax(0,1fr) 48px;gap:8px;font-size:12px}.glance .gk strong{font-size:20px;line-height:28px}.gsay{font-size:13.5px}.thsub{max-width:none}.hact{margin-top:10px}}
+@media print{.glance .gk{grid-template-columns:repeat(4,minmax(0,1fr)) !important}}
 </style>
 <script src="/assets/analytics.js" async></script>
 </head>
@@ -320,7 +358,7 @@ h1,h2,h3,h4,summary,.s{text-wrap:balance}p,li,dd{text-wrap:pretty}.cnote{display
 <section data-view="compare"></section>
 <section data-view="you"></section>
 
-<div class="powered"><span>Three real businesses, anonymized. Every number is a typical month.</span></div>
+<div class="powered"><span>Three real businesses, anonymized. Every number is a monthly average of 12 months of books.</span></div>
 </main>
 </div>
 
@@ -334,141 +372,190 @@ h1,h2,h3,h4,summary,.s{text-wrap:balance}p,li,dd{text-wrap:pretty}.cnote{display
 <script>
 (function(){
 // Example data. Every P&L number is dollars out of each $100 of net sales.
+// Each comp is the monthly average of 12 months of its books (books over listings, shown in USD).
 var C={
-A:{title:'Superfood powders, sold mostly to health stores',sales:'$15K to $20K',mo:17190,
+A:{title:'Superfood powders, sold mostly to health stores',short:'Superfood powders',period:'Jul 2025 to Jun 2026',sales:'$15K to $20K',mo:17190,
  pl:{gross:100.0,disc:0.0,product:17.69,ship:5.90,ads:8.09,payroll:3.43,proc:1.76,platform:0.0,software:6.19,rent:0.0,prof:1.65,other:9.45,addbacks:4.49},
- ch:[['health stores',82],['website',18]],
- match:'Organic superfood powders, sold to health stores plus a small website, keeps about $7.9K a month on $17K in sales, 6 years in',
- why:'Most sales go to health stores in bulk orders, so a store rep wins the sale instead of an ad. Advertising is about 8% of net sales, the lowest of the three, and no one is paid to pack boxes because a warehouse partner ships every order. It keeps the most of each dollar but sells the least. That puts it at your level, with B and C a step ahead.'},
-B:{title:'Pain-relief pillows, sold through social media ads',sales:'$75K to $85K',mo:78510,
+ ch:[['Stores (wholesale)',82],['Own website',18]],
+ match:'Organic superfood powders, keeps about $7.9K a month on $17K in sales, 6 years in',
+ why:'Most sales go to health stores in bulk orders, so a store rep wins the sale instead of an ad. Advertising is about 8% of net sales, the lowest of the three, and no one is paid to pack boxes because a warehouse partner ships every order. It keeps the most of each dollar but sells the least.'},
+B:{title:'Pain-relief pillows, sold through social media ads',short:'Pain-relief pillows',period:'Nov 2025 to Oct 2026',sales:'$75K to $85K',mo:78510,
  pl:{gross:120.70,disc:20.70,product:24.86,ship:17.43,ads:32.87,payroll:2.89,proc:3.06,platform:3.14,software:0.45,rent:0.0,prof:0.41,other:0.30,addbacks:1.74},
- ch:[['website',87],['Amazon',13]],
- match:'Pillows and insoles for people with chronic pain, own website plus a little Amazon, keeps about $11.4K a month on $79K in sales',
- why:'Nearly every order is won on paid social, and a large, bulky product ships from overseas. Ads take a third of net sales and shipping another sixth. Discounts and returns run about 17% of gross sales, high for a product that has to be slept on to be judged. So B sells the most of the three and keeps less than C.'},
-C:{title:'Daily health supplement, sold by subscription',sales:'$60K to $70K',mo:65210,
+ ch:[['Own website',87],['Amazon',13]],
+ match:'Pillows and insoles for people with chronic pain, keeps about $11.4K a month on $79K in sales',
+ why:'Nearly every order is won on paid social, and a large, bulky product ships from overseas. Ads take a third of net sales and shipping another sixth. Discounts and refunds run about 17% of gross sales, high for a product that has to be slept on to be judged. So B sells the most of the three and keeps less than C.'},
+C:{title:'Daily health supplement, sold by subscription',short:'Subscription supplement',period:'Nov 2025 to Oct 2026',sales:'$60K to $70K',mo:65210,
  pl:{gross:104.54,disc:4.54,product:5.22,ship:16.32,ads:50.85,payroll:0.45,proc:5.41,platform:0.0,software:1.06,rent:0.0,prof:0.0,other:0.0,addbacks:0.0},
- ch:[['website subscriptions',100]],
- match:'Women’s health supplement, sold by subscription on its own website, keeps about $13.5K a month on $65K in sales, about a year in',
+ ch:[['Own website (subscriptions)',100]],
+ match:'Women’s health supplement, keeps about $13.5K a month on $65K in sales, about a year in',
  why:'The capsules cost about 5 cents of every sales dollar to make, so nearly all the money goes to finding customers. Ads take about half of net sales, the highest of the three. Subscriptions bring each customer back every month without paying for the sale again, which is why C sells less than B and keeps more.'}
 };
 var K=['A','B','C'];
-function calc(p){var cogs=p.product+p.ship,gp=100-cogs,fees=p.proc+p.platform+p.software,opex=p.ads+p.payroll+fees+p.rent+p.prof+p.other,net=gp-opex;return {cogs:cogs,gp:gp,fees:fees,opex:opex,net:net,home:net+p.addbacks};}
+// cogs = product + shipping. Contribution margin = what's left after the costs that come with every order
+// (product, shipping, ads, payment and platform fees). Running costs = everything else. Net profit is after all of it.
+function calc(p){var cogs=p.product+p.ship,gp=100-cogs,sell=p.ads+p.proc+p.platform,cm=gp-sell,run=p.payroll+p.software+p.rent+p.prof+p.other,net=cm-run;
+ return {cogs:cogs,gp:gp,sell:sell,cm:cm,run:run,net:net,home:net+p.addbacks};}
 K.forEach(function(k){C[k].x=calc(C[k].pl);});
 function med(a){a=a.slice().sort(function(x,y){return x-y;});var m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2;}
-function d2(n){return (n<0?'-':'')+'$'+Math.abs(n).toFixed(2);}
 function usdc(n){var v=Math.round(Math.abs(n)/10)*10;return (n<0?'-':'')+'$'+v.toLocaleString('en-US');}
 function usd(n){return (n<0?'-':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US');}
 function sgn(n){return (n>=0?'+':'-')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US');}
 function pc(n){return (n<0?'-':'')+(Math.round(Math.abs(n)*10)/10).toFixed(1)+'%';}
-function cell(mo,v){return usdc(mo*v/100)+'<span class="sm">'+pc(v)+'<span class="os"> of net sales</span></span>';}
+function cell(mo,v){return usdc(mo*v/100)+'<span class="sm">'+pc(v)+'</span>';}
 var $=function(q){return document.querySelector(q);};
-// From gross sales to net profit, in dollars, for one comp.
+var PERIODS='A covers Jul 2025 to Jun 2026. B and C cover Nov 2025 to Oct 2026.';
+var BOOKS='Each comp is the monthly average of 12 months of its books, with nothing material left out.';
+var OWNER='Net profit is after every cost, including any pay the owner already takes through the books. Owner’s pay + profit adds that pay back, so it shows everything the business puts in the owner’s pocket each month without counting it twice.';
+
+// The same P&L lines, in the same order, for every business and for you.
+// [label, row type, key into a calc-like object]
+var PL=[
+ ['Income','hd'],
+ ['Gross sales','ind','gross'],
+ ['Discounts and refunds','ind','disc'],
+ ['Net sales','sub','ns'],
+ ['Cost of goods sold','hd'],
+ ['Product cost','ind','product'],
+ ['Shipping and fulfillment','ind','ship'],
+ ['Total cost of goods sold','sub','cogs'],
+ ['Gross profit','sub','gp'],
+ ['Selling costs','hd'],
+ ['Advertising','ind','ads'],
+ ['Merchant and platform fees','ind','fees'],
+ ['Contribution margin','sub cmr','cm'],
+ ['Running costs','hd'],
+ ['Payroll and contractors','ind','payroll'],
+ ['Software and apps','ind','software'],
+ ['Rent','ind','rent'],
+ ['Accounting and legal','ind','prof'],
+ ['Other operating expenses','ind','other'],
+ ['Total running costs','sub','run'],
+ ['Net profit','sub key','net'],
+ ['Owner’s pay','ind','owner'],
+ ['Owner’s pay + profit','sub','home']
+];
+// One comp as the same flat set of lines the calculator uses (% of net sales).
+function lines(q){var p=q.pl,x=q.x;return {gross:p.gross,disc:-p.disc,ns:100,product:p.product,ship:p.ship,cogs:x.cogs,gp:x.gp,ads:p.ads,fees:p.proc+p.platform,cm:x.cm,
+ payroll:p.payroll,software:p.software,rent:p.rent,prof:p.prof,other:p.other,run:x.run,net:x.net,owner:p.addbacks,home:x.home};}
+K.forEach(function(k){C[k].L=lines(C[k]);});
+var HDS='<tr><td colspan="9" class="hdrow">';
+
+// From gross sales to net profit, in dollars, for one comp. Every business shows every step.
 function walk(k){var q=C[k],p=q.pl,x=q.x,mo=q.mo,G=p.gross;
- var st=[['Gross sales',p.gross,null],['Net sales',100,['Discounts and refunds',p.disc]],['Gross profit',x.gp,['Product cost and shipping',x.cogs]],
-  ['After advertising',x.gp-p.ads,['Advertising',p.ads]],['Net profit',x.net,['Payroll, fees and everything else',x.opex-p.ads]]];
- st=st.filter(function(r){return !r[2]||Math.round(mo*r[2][1]/1000)>0;});
- return '<div class="panel gap"><div class="ptop"><h2 class="s">From sales to profit</h2><span>A typical month</span></div>'+
- st.map(function(r,i){return (r[2]?'<div class="wk-out"><span>−</span> '+usdc(mo*r[2][1]/100)+' '+r[2][0].toLowerCase()+'</div>':'')+
-  '<div class="wk'+(i===st.length-1?' end':'')+'"><span class="wl">'+r[0]+'</span><span class="wt"><i style="width:'+(r[1]/G*100).toFixed(1)+'%"></i></span><span class="wv n">'+usdc(mo*r[1]/100)+'<small>'+(i?pc(r[1]/G*100)+' of gross sales':'&nbsp;')+'</small></span></div>';}).join('')+
+ var st=[['Gross sales',p.gross,null],['Net sales',100,['discounts and refunds',p.disc]],['Gross profit',x.gp,['product cost and shipping',x.cogs]],
+  ['Contribution margin',x.cm,['advertising and payment fees',x.sell]],['Net profit',x.net,['payroll, software and other running costs',x.run]]];
+ return '<div class="panel gap"><div class="ptop"><h2 class="s">From sales to profit</h2><span>Monthly average, '+q.period+'</span></div>'+
+ st.map(function(r,i){return (r[2]?'<div class="wk-out"><span>−</span> '+usdc(mo*r[2][1]/100)+' '+r[2][0]+'</div>':'')+
+  '<div class="wk'+(i===st.length-1?' end':'')+(r[0]==='Contribution margin'?' cmk':'')+'"><span class="wl">'+r[0]+'</span><span class="wt"><i style="width:'+(r[1]/G*100).toFixed(1)+'%"></i></span><span class="wv n">'+usdc(mo*r[1]/100)+'<small>'+(i?pc(r[1]/G*100)+' of gross sales':'&nbsp;')+'</small></span></div>';}).join('')+
+ '<div class="cmx"><b>Contribution margin</b> is what’s left from sales after the costs that come with every order: the product, shipping, ads and payment fees. It pays for the team, software and everything else, and what remains is profit. Business '+k+' keeps <b>'+usdc(mo*x.cm/100)+' a month</b> this way, '+pc(x.cm)+' of net sales.</div>'+
  '<p class="wk-why">'+q.why+'</p></div>';}
+function shares(k){var q=C[k];
+ return '<div class="panel gap"><div class="ptop"><h2 class="s">Where the sales come from</h2><span>Share of net sales</span></div><div class="sbar big">'+
+ q.ch.map(function(r,i){return '<i style="width:'+r[1]+'%;opacity:'+(i?0.4:1)+'"></i>';}).join('')+'</div>'+
+ q.ch.map(function(r,i){return '<div class="legend-row"><span><i style="background:#011543;opacity:'+(i?0.4:1)+'"></i>'+r[0]+'</span><span class="n"><b>'+r[1]+'%</b> · '+usdc(q.mo*r[1]/100)+' a month</span></div>';}).join('')+'</div>';}
 function rng(f,u){var v=K.map(function(k){return f(C[k]);}),a=Math.min.apply(null,v),b=Math.max.apply(null,v);return u?usdc(a)+' to '+usdc(b):pc(a)+' to '+pc(b);}
 function sameProfit(){
  return '<div class="panel gap"><div class="ptop"><h2 class="s">Same profit, very different sales</h2></div><div class="edu">'+
  '<p>All three keep '+rng(function(q){return q.mo*q.x.net/100;},1)+' a month. To get there, they sell anywhere from '+rng(function(q){return q.mo;},1)+'.</p>'+
  '<p>A sells to stores, B wins each order with ads, and C sells subscriptions. Each spends its money in different places, so sales can be far apart while profit lands close. That’s why we match you on profit, not sales.</p></div></div>';}
 function matchLine(k){return '<div class="match"><span class="mlb">Matched to you</span><span>'+C[k].match+'</span></div>';}
+function plNotes(){return '<p class="note">'+BOOKS+' '+PERIODS+'</p><p class="note">'+OWNER+'</p>';}
 
 var comp='A',view='pl';
 var VIEWNAME={pl:'Profit and loss',compare:'Side by side',you:'Calculator'};
 
 
 /* ---------- Calculator ---------- */
-// The P&L lines a customer enters. key, label, group, comp getter (% of sales), 1 = lower is better.
+// The P&L lines a customer enters. key, label, group, 1 = lower is better (a cost you'd want down).
 var F=[
  ['sales','Gross sales','Income'],
- ['disc','Discounts and refunds','Income',function(q){return q.pl.disc;},1],
- ['product','Product cost','Cost of goods sold',function(q){return q.pl.product;},1],
- ['ship','Shipping and fulfillment','Cost of goods sold',function(q){return q.pl.ship;},1],
- ['ads','Advertising','Expenses',function(q){return q.pl.ads;},1],
- ['payroll','Payroll and contractors','Expenses',function(q){return q.pl.payroll;},null],
- ['fees','Merchant and platform fees','Expenses',function(q){return q.pl.proc+q.pl.platform;},1],
- ['software','Software and apps','Expenses',function(q){return q.pl.software;},1],
- ['rent','Rent','Expenses',function(q){return q.pl.rent;},null],
- ['prof','Accounting and legal','Expenses',function(q){return q.pl.prof;},1],
- ['other','Other expenses','Expenses',function(q){return q.pl.other;},1],
- ['owner','Owner’s pay','Owner',function(q){return q.pl.addbacks;},null]
+ ['disc','Discounts and refunds','Income'],
+ ['product','Product cost','Cost of goods sold'],
+ ['ship','Shipping and fulfillment','Cost of goods sold'],
+ ['ads','Advertising','Selling costs'],
+ ['fees','Merchant and platform fees','Selling costs'],
+ ['payroll','Payroll and contractors','Running costs'],
+ ['software','Software and apps','Running costs'],
+ ['rent','Rent','Running costs'],
+ ['prof','Accounting and legal','Running costs'],
+ ['other','Other operating expenses','Running costs'],
+ ['owner','Owner’s pay','Owner']
 ];
-var EX={sales:32000,disc:1500,product:7000,ship:2400,ads:8000,payroll:2000,fees:1000,software:600,rent:0,prof:400,other:1600,owner:4000};
-var COST=['product','ship','ads','payroll','fees','software','rent','prof','other'];
-var SLIDE=['product','ship','ads','payroll','fees','software','other'];
+var COLS=[['Income','Cost of goods sold'],['Selling costs'],['Running costs'],['Owner']];
+var EX={sales:32000,disc:1500,product:7000,ship:2400,ads:8000,fees:1000,payroll:2000,software:600,rent:0,prof:400,other:1600,owner:2000};
+var COST=['product','ship','ads','fees','payroll','software','rent','prof','other'];
+var LOWER={product:1,ship:1,ads:1,fees:1,software:1,prof:1,other:1};
+var SLIDE=['product','ship','ads','fees','payroll','software','other'];
 var Y={},W={};
-try{var sv=JSON.parse(localStorage.getItem('cf-demo-you')||'null');if(sv&&typeof sv==='object')Y=sv;}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem('cf-demo-you2')||'null');if(sv&&typeof sv==='object')Y=sv;}catch(e){}
 F.forEach(function(f){if(typeof Y[f[0]]!=='number')Y[f[0]]=EX[f[0]];});
 function fget(k){for(var i=0;i<F.length;i++)if(F[i][0]===k)return F[i];}
-function compPct(k,q){return fget(k)[3](q);}
-function typ(k){return med(K.map(function(q){return compPct(k,C[q]);}));}
+function lbl(k){for(var i=0;i<PL.length;i++)if(PL[i][2]===k)return PL[i][0];return k;}
+function typ(k){return med(K.map(function(q){return C[q].L[k];}));}
 function inc(){return Math.max(0,Y.sales-Y.disc);}
-// Your lines as % of sales (after discounts). o = what-if overrides.
+// Your lines as % of net sales. o = what-if overrides.
 function mine(o){var I=inc(),y={};COST.concat(['owner']).forEach(function(k){y[k]=(o&&o[k]!=null)?o[k]:(I?Y[k]/I*100:0);});
- y.disc=I?Y.disc/I*100:0;y.cogs=y.product+y.ship;y.gp=100-y.cogs;y.opex=y.ads+y.payroll+y.fees+y.software+y.rent+y.prof+y.other;y.net=y.gp-y.opex;y.home=y.net+y.owner;return y;}
-function save(){try{localStorage.setItem('cf-demo-you',JSON.stringify(Y));}catch(e){}}
+ var d=I?Y.disc/I*100:0;y.disc=-d;y.gross=100+d;y.ns=100;y.cogs=y.product+y.ship;y.gp=100-y.cogs;y.cm=y.gp-y.ads-y.fees;
+ y.run=y.payroll+y.software+y.rent+y.prof+y.other;y.net=y.cm-y.run;y.home=y.net+y.owner;return y;}
+function save(){try{localStorage.setItem('cf-demo-you2',JSON.stringify(Y));}catch(e){}}
+function vsMed(d){var a=Math.abs(d);return a<1?'Same':usd(a)+(d>0?' more':' less');}
 
 function youView(){
- var grp=['Income','Cost of goods sold','Expenses','Owner'];
  var form='<div class="panel"><div class="ptop"><h2 class="s">Your P&amp;L</h2><span>A typical month. Stays in your browser; we never see it. <button class="lnk" id="y-clear" type="button">Clear</button> · <button class="lnk" id="y-ex" type="button">Use example</button></span></div><div class="ygrid">'+
- grp.map(function(g){return '<div class="ygrp"><div class="lb">'+g+'</div>'+F.filter(function(f){return f[2]===g;}).map(function(f){
+ COLS.map(function(col){return '<div class="ycol">'+col.map(function(g){return '<div class="ygrp"><div class="lb">'+g+'</div>'+F.filter(function(f){return f[2]===g;}).map(function(f){
   return '<label class="yf">'+f[1]+'<span class="wrap"><span>$</span><input inputmode="decimal" data-k="'+f[0]+'" value="'+(Y[f[0]]?Math.round(Y[f[0]]).toLocaleString('en-US'):'')+'" placeholder="0" aria-label="'+f[1]+' in dollars"></span></label>';}).join('')+
-  '</div>';}).join('')+
- '</div></div><div id="y-table"></div><div id="y-whatif"></div>';
+  (g==='Owner'?'<p class="yhint">The part of your costs above that’s paid to you, like your salary in payroll. It’s already counted in your costs, so it isn’t taken out twice.</p>':'')+
+  '</div>';}).join('')+'</div>';}).join('')+
+ '</div></div><div id="y-glance"></div><div id="y-table"></div><div id="y-whatif"></div>';
  return form;
+}
+function renderGlance(){
+ var I=inc(),box=$('#y-glance');
+ if(!I){box.innerHTML='';return;}
+ var y=mine(),ms=K.map(function(k){return C[k].x.net;}),m=med(ms),d=y.net-m,beat=ms.filter(function(v){return y.net>v;}).length;
+ var bars=K.map(function(k){return [k+' · '+C[k].short,C[k].x.net,0];}).concat([['You',y.net,1]]).sort(function(a,b){return b[1]-a[1];});
+ var top=Math.max.apply(null,bars.map(function(b){return b[1];}).concat([1]));
+ box.innerHTML='<div class="panel gap glance"><div class="ptop"><h2 class="s">Your business at a glance</h2><span>Per month</span></div>'+
+ '<div class="gk">'+
+ '<div><label>Net sales</label><strong class="n">'+usd(I)+'</strong></div>'+
+ '<div><label>Net profit</label><strong class="n">'+usd(y.net/100*I)+'</strong></div>'+
+ '<div><label>Your profit margin</label><strong class="n">'+pc(y.net)+'</strong><small>of net sales you keep</small></div>'+
+ '<div><label>Median comp profit margin</label><strong class="n">'+pc(m)+'</strong><small>'+(Math.abs(d)<0.05?'Same as you':'You keep '+(d>0?'more':'less'))+'</small></div>'+
+ '</div><p class="gsay">'+(Math.abs(d)<0.05?'You keep the same share of each sale as the median comp.':'You keep <b>$'+Math.abs(d).toFixed(2)+' '+(d>0?'more':'less')+'</b> of every $100 in sales than the median comp, and more than <b>'+beat+' of the 3</b> comps.')+'</p>'+
+ '<div class="lb" style="margin:14px 0 6px">Profit margin</div>'+
+ bars.map(function(b){return '<div class="gbar'+(b[2]?' me':'')+'"><span>'+b[0]+'</span><span class="tr"><i style="width:'+Math.max(0,b[1]/top*100).toFixed(1)+'%"></i></span><b class="n">'+pc(b[1])+'</b></div>';}).join('')+
+ '</div>';
 }
 function renderTable(){
  var I=inc(),box=$('#y-table');
  if(!I){box.innerHTML='<div class="panel gap"><p style="margin:0;color:#536985">Enter your sales to see yourself next to the comps.</p></div>';$('#y-whatif').innerHTML='';return;}
- var y=mine();
- var rows=[
-  ['Income','hd'],
-  ['Gross sales','ind',function(){return 100+y.disc;},function(q){return q.pl.gross;},null],
-  ['Discounts and refunds','ind',function(){return -y.disc;},function(q){return -q.pl.disc;},0],
-  ['Net sales','sub',function(){return 100;},function(){return 100;},null],
-  ['Cost of goods sold','hd'],
-  ['Product cost','ind',function(){return y.product;},function(q){return q.pl.product;},1],
-  ['Shipping and fulfillment','ind',function(){return y.ship;},function(q){return q.pl.ship;},1],
-  ['Total cost of goods sold','sub',function(){return y.cogs;},function(q){return q.x.cogs;},1],
-  ['Gross profit','sub',function(){return y.gp;},function(q){return q.x.gp;},0],
-  ['Expenses','hd'],
-  ['Advertising','ind',function(){return y.ads;},function(q){return q.pl.ads;},1],
-  ['Payroll and contractors','ind',function(){return y.payroll;},function(q){return q.pl.payroll;},null],
-  ['Merchant and platform fees','ind',function(){return y.fees;},function(q){return q.pl.proc+q.pl.platform;},1],
-  ['Software and apps','ind',function(){return y.software;},function(q){return q.pl.software;},1],
-  ['Rent','ind',function(){return y.rent;},function(q){return q.pl.rent;},null],
-  ['Accounting and legal','ind',function(){return y.prof;},function(q){return q.pl.prof;},1],
-  ['Other expenses','ind',function(){return y.other;},function(q){return q.pl.other;},1],
-  ['Total expenses','sub',function(){return y.opex;},function(q){return q.x.opex;},1],
-  ['Net profit','sub',function(){return y.net;},function(q){return q.x.net;},0],
-  ['Owner’s pay','ind',function(){return y.owner;},function(q){return q.pl.addbacks;},null],
-  ['Owner’s pay + profit','sub',function(){return y.home;},function(q){return q.x.home;},0]
- ];
- var gaps=[];
- var body=rows.map(function(r){
-  if(r[1]==='hd')return '<tr><td colspan="7" style="font-weight:700;color:#536985;font-size:11px;letter-spacing:0.07em;text-transform:uppercase;padding-top:18px">'+r[0]+'</td></tr>';
-  var yv=r[2](),cs=K.map(function(k){return r[3](C[k]);}),t=med(cs),mn=Math.min.apply(null,cs),mx=Math.max.apply(null,cs),g='',lb=r[4];
-  if(lb!==null&&lb!==undefined){var d=(yv-t)/100*I;if(Math.abs(d)>=I*0.005){g=sgn(d);if(r[1]==='ind'&&lb===1&&d>0)gaps.push([r[0],yv,mn,mx,t,d]);}}
-  var rg=mn===mx?pc(mn):pc(mn)+' to '+pc(mx);
-  return '<tr class="'+r[1]+'"><td>'+r[0]+'</td><td class="you">'+cell(I,yv)+'</td>'+cs.map(function(v){return '<td>'+cell(I,v)+'</td>';}).join('')+'<td class="rng">'+rg+'</td><td class="gp">'+g+'</td></tr>';
+ var y=mine(),ahead=[],look=[];
+ var body=PL.map(function(r){
+  if(r[1]==='hd')return HDS+r[0]+'</td></tr>';
+  var k=r[2],yv=y[k],cs=K.map(function(q){return C[q].L[k];}),t=med(cs),d=(yv-t)/100*I,g=k==='ns'?'':vsMed(d);
+  if(LOWER[k]&&Math.abs(d)>=I*0.005){if(d>0)look.push([k,yv,t,d]);else ahead.push([k,yv,t,-d]);}
+  return '<tr class="'+r[1]+'"><td>'+r[0]+'</td><td class="you">'+cell(I,yv)+'</td>'+cs.map(function(v){return '<td>'+cell(I,v)+'</td>';}).join('')+'<td class="md">'+cell(I,t)+'</td><td class="vs'+(g.indexOf('more')>0?' more':g.indexOf('less')>0?' less':'')+'">'+g+'</td></tr>';
  }).join('');
- gaps.sort(function(a,b){return b[5]-a[5];});
- var msg=gaps.length?gaps.slice(0,3).map(function(q){return '<div class="grow"><b>'+q[0]+'</b>: you '+pc(q[1])+' of net sales, comps '+pc(q[2])+' to '+pc(q[3])+'. That gap is worth <b>'+usd(q[5])+' a month</b> at your sales.</div>';}).join(''):'<div class="grow">Every cost is at or below the middle comp.</div>';
- var np='<div class="grow">You keep <b>'+usd(y.net/100*I)+' a month</b> in net profit ('+pc(y.net)+' of net sales). A, B and C keep '+rng(function(q){return q.mo*q.x.net/100;},1)+' a month on sales of '+rng(function(q){return q.mo;},1)+'. Compare the percentages line by line to see where your money goes.</div>';
- box.innerHTML='<div class="callout gap">'+np+msg+'</div><div class="panel gap yt"><div class="ptop"><h2 class="s">You vs. the comps</h2><span>Gap is against the middle comp, in dollars a month at your sales</span></div><div class="scroll"><table class="t n"><thead><tr><th></th><th class="you">You</th>'+K.map(function(k){return '<th>'+k+'</th>';}).join('')+'<th>Range</th><th>Gap / month</th></tr></thead><tbody>'+body+
- '</tbody></table></div></div>';
+ ahead.sort(function(a,b){return b[3]-a[3];});look.sort(function(a,b){return b[3]-a[3];});
+ var ms=K.map(function(k){return C[k].x.net;}),beat=ms.filter(function(v){return y.net>v;}).length;
+ var good=[];
+ if(beat)good.push('Your profit margin of '+pc(y.net)+' is higher than '+beat+' of the 3 comps.');
+ ahead.slice(0,3).forEach(function(q){good.push('<b>'+lbl(q[0])+'</b> takes '+pc(q[1])+' of your net sales, against '+pc(q[2])+' for the median comp. That’s <b>'+usd(q[3])+' a month less</b> at your sales.');});
+ var bad=look.slice(0,3).map(function(q){return '<b>'+lbl(q[0])+'</b> takes '+pc(q[1])+' of your net sales, against '+pc(q[2])+' for the median comp. That’s <b>'+usd(q[3])+' a month more</b> at your sales.';});
+ if(!good.length)good.push('None of your costs is clearly below the median comp yet.');
+ if(!bad.length)bad.push('Every cost is at or below the median comp.');
+ var find='<div class="g2e grid gap"><div class="callout fa"><div class="lb">Where you’re ahead</div>'+good.map(function(s){return '<div class="grow">'+s+'</div>';}).join('')+'</div>'+
+ '<div class="callout fl"><div class="lb">Where to look</div>'+bad.map(function(s){return '<div class="grow">'+s+'</div>';}).join('')+
+ '<div class="grow sm2">The comps sell in different ways (stores, ads, subscriptions), so some differences come from how a business sells, not how well it’s run. Compare each line with the business most like yours.</div></div></div>';
+ box.innerHTML=find+'<div class="panel gap yt"><div class="ptop"><h2 class="s">You vs. the comps</h2><span>Dollars a month at your sales, with % of net sales</span></div><div class="scroll"><table class="t n"><thead><tr><th></th><th class="you">You</th>'+K.map(function(k){return '<th>'+k+'<span class="thsub">'+C[k].short+'</span></th>';}).join('')+'<th class="md">Median comp</th><th>Compared to median</th></tr></thead><tbody>'+body+
+ '</tbody></table></div><p class="note">The median comp is the middle of the three on each line, so it can be a different business from line to line. Comp dollars are scaled to your net sales so you can compare like for like. That’s a comparison, not a forecast: fixed costs like rent and accounting don’t rise and fall with sales.</p>'+plNotes()+'</div>';
 }
 var SC={};
 function renderWhatif(){
  var I=inc(),box=$('#y-whatif');if(!I)return;
  var y=mine();
  var rows=SLIDE.map(function(k){
-  var cs=K.map(function(q){return compPct(k,C[q]);}),mn=Math.min.apply(null,cs),mx=Math.max.apply(null,cs),t=typ(k),yv=y[k];
+  var cs=K.map(function(q){return C[q].L[k];}),mn=Math.min.apply(null,cs),mx=Math.max.apply(null,cs),t=typ(k),yv=y[k];
   var pad=Math.max(1.5,(mx-mn)*0.6),lo=Math.max(0,Math.floor(Math.min(mn,yv)-pad)),hi=Math.ceil(Math.max(mx,yv)+pad);SC[k]=[lo,hi];
   function px(v){return ((v-lo)/(hi-lo)*100).toFixed(2);}
   return '<div class="wr"><span class="lbl">'+fget(k)[1]+'<small>Comps '+pc(mn)+' to '+pc(mx)+'</small></span><div class="sl"><div class="in"><div class="ax"></div><div class="rg" style="left:'+px(mn)+'%;width:'+(px(mx)-px(mn))+'%"></div>'+
@@ -476,9 +563,9 @@ function renderWhatif(){
    return o.map(function(m){lv=(m[1]-last<3.5)?1-lv:0;last=m[1];return '<div class="cm" style="left:'+m[1]+'%"><em style="top:'+(-13-lv*11)+'px">'+m[0]+'</em></div>';}).join('');})()+
   '<div class="md" style="left:'+px(t)+'%"></div><div class="orig" style="left:'+px(yv)+'%"></div></div>'+
   '<input type="range" data-w="'+k+'" min="'+lo+'" max="'+hi+'" step="0.1" value="'+(W[k]!=null?W[k]:yv).toFixed(1)+'" aria-label="'+fget(k)[1]+' as a % of net sales"></div><span class="val" id="wv-'+k+'"></span></div>';}).join('');
- box.innerHTML='<div class="panel gap"><div class="ptop"><h2 class="s">What if?</h2><span class="wbtns"><button class="lnk" id="w-typ" type="button">Match the middle comp</button><button class="lnk" id="w-reset" type="button">Reset</button></span></div>'+
- '<div class="wsum"><div><label>Net profit today</label><strong class="n" id="w-now"></strong><small class="sm" id="w-nowp"></small></div><div><label>Net profit if</label><strong class="n" id="w-new"></strong><small class="sm" id="w-newp"></small></div><div class="hl"><label>That gap is worth</label><strong class="n" id="w-diff"></strong><small class="sm" style="color:#DCE4EF" id="w-yr"></small></div></div>'+
- '<div class="wleg" style="margin:10px 0 2px"><span><i style="width:12px;height:12px;border-radius:50%;background:#011543"></i>You</span><span><i style="width:10px;height:10px;border-radius:50%;border:2px dashed #7E91AA"></i>Where you are today</span><span><i style="width:2px;height:12px;background:#7E91AA"></i>Comps A to C</span><span><i style="width:2px;height:12px;background:#011543"></i>Middle comp</span></div>'+rows+'</div>';
+ box.innerHTML='<div class="panel gap"><div class="ptop"><h2 class="s">What if?</h2><span class="wbtns"><button class="lnk" id="w-typ" type="button">Match the median comp</button><button class="lnk" id="w-reset" type="button">Reset</button></span></div>'+
+ '<div class="wsum"><div><label>Net profit today</label><strong class="n" id="w-now"></strong><small class="sm" id="w-nowp"></small></div><div><label>Net profit if</label><strong class="n" id="w-new"></strong><small class="sm" id="w-newp"></small></div><div class="hl"><label>Difference</label><strong class="n" id="w-diff"></strong><small class="sm" style="color:#DCE4EF" id="w-yr"></small></div></div>'+
+ '<div class="wleg" style="margin:10px 0 2px"><span><i style="width:12px;height:12px;border-radius:50%;background:#011543"></i>You</span><span><i style="width:10px;height:10px;border-radius:50%;border:2px dashed #7E91AA"></i>Where you are today</span><span><i style="width:2px;height:12px;background:#7E91AA"></i>Comps A to C</span><span><i style="width:2px;height:12px;background:#011543"></i>Median comp</span></div>'+rows+'</div>';
  box.querySelectorAll('input[type=range]').forEach(function(r){r.addEventListener('input',function(){W[r.dataset.w]=parseFloat(r.value);updWhatif();});});
  $('#w-reset').addEventListener('click',function(){W={};renderWhatif();});
  $('#w-typ').addEventListener('click',function(){var y0=mine();SLIDE.forEach(function(k){var t=typ(k);if(y0[k]>t)W[k]=Math.max(SC[k][0],Math.min(SC[k][1],t));});renderWhatif();});
@@ -492,15 +579,16 @@ function updWhatif(){
  $('#w-new').textContent=usd(b.net/100*I);$('#w-newp').textContent=pc(b.net)+' of net sales';
  $('#w-diff').textContent=sgn(d)+' a month';$('#w-yr').textContent=sgn(d*12)+' a year';
 }
+function renderAll(){renderGlance();renderTable();renderWhatif();}
 function bindYou(){
  document.querySelectorAll('.yf input').forEach(function(i){
-  i.addEventListener('input',function(){var v=parseFloat(String(i.value).replace(/[^0-9.]/g,''));Y[i.dataset.k]=isFinite(v)?v:0;W={};save();renderTable();renderWhatif();});
+  i.addEventListener('input',function(){var v=parseFloat(String(i.value).replace(/[^0-9.]/g,''));Y[i.dataset.k]=isFinite(v)?v:0;W={};save();renderAll();});
   i.addEventListener('blur',function(){i.value=Y[i.dataset.k]?Math.round(Y[i.dataset.k]).toLocaleString('en-US'):'';});
   i.addEventListener('focus',function(){i.select();});
  });
  $('#y-clear').addEventListener('click',function(){F.forEach(function(f){Y[f[0]]=0;});W={};save();R();});
  $('#y-ex').addEventListener('click',function(){Y=JSON.parse(JSON.stringify(EX));W={};save();R();});
- renderTable();renderWhatif();
+ renderAll();
 }
 
 function R(){
@@ -509,47 +597,25 @@ function R(){
  document.querySelectorAll('.nb').forEach(function(b){b.setAttribute('aria-current',b.dataset.go===view?'true':'false');});
  document.querySelectorAll('[data-view]').forEach(function(s){s.classList.toggle('on',s.dataset.view===view);});
  $('#tier').textContent=view==='pl'?'One Comp · $199':'Three Comps + Calculator · $399';
- if(profile){$('#title').textContent='Business '+comp+': '+c.title;$('#subtitle').textContent='A typical month, based on the past year';}
+ if(profile){$('#title').textContent='Business '+comp+': '+c.title;$('#subtitle').textContent='Monthly average of 12 months of books, '+c.period;}
  var html='';
  if(view==='pl'){
-  var p=c.pl,x=c.x;
-  var rows=[
-   ['Income',null,'hd'],
-   ['Gross sales',p.gross,'ind',null],
-   ['Discounts and refunds',-p.disc,'ind',function(q){return -q.pl.disc;}],
-   ['Net sales',100,'sub',null],
-   ['Cost of goods sold',null,'hd'],
-   ['Product cost',p.product,'ind',function(q){return q.pl.product;}],
-   ['Shipping and fulfillment',p.ship,'ind',function(q){return q.pl.ship;}],
-   ['Total cost of goods sold',x.cogs,'sub',function(q){return q.x.cogs;}],
-   ['Gross profit',x.gp,'sub',function(q){return q.x.gp;}],
-   ['Expenses',null,'hd'],
-   ['Advertising',p.ads,'ind',function(q){return q.pl.ads;}],
-   ['Payroll and contractors',p.payroll,'ind',function(q){return q.pl.payroll;}],
-   ['Merchant and platform fees',p.proc+p.platform,'ind',function(q){return q.pl.proc+q.pl.platform;}],
-   ['Software and apps',p.software,'ind',function(q){return q.pl.software;}],
-   ['Rent',p.rent,'ind',function(q){return q.pl.rent;}],
-   ['Accounting and legal',p.prof,'ind',function(q){return q.pl.prof;}],
-   ['Other expenses',p.other,'ind',function(q){return q.pl.other;}],
-   ['Total expenses',x.opex,'sub',function(q){return q.x.opex;}],
-   ['Net profit',x.net,'sub',function(q){return q.x.net;}],
-   ['Owner’s pay',p.addbacks,'ind',function(q){return q.pl.addbacks;}],
-   ['Owner’s pay + profit',x.home,'sub',function(q){return q.x.home;}]
-  ];
-  html=matchLine(comp)+walk(comp)+'<div class="panel gap"><div class="ptop"><h2 class="s">Profit and loss</h2><span>A typical month</span></div><div class="scroll"><table class="t n"><thead><tr><th></th><th>Per month</th></tr></thead><tbody>'+
-  rows.map(function(r){
-   if(r[2]==='hd')return '<tr><td colspan="2" style="font-weight:700;color:#536985;font-size:11px;letter-spacing:0.07em;text-transform:uppercase;padding-top:18px">'+r[0]+'</td></tr>';
-   return '<tr class="'+r[2]+'"><td>'+r[0]+'</td><td>'+cell(c.mo,r[1])+'</td></tr>';}).join('')+
-  '</tbody></table></div></div>';
+  var L=c.L;
+  html=matchLine(comp)+walk(comp)+shares(comp)+'<div class="panel gap"><div class="ptop"><h2 class="s">Profit and loss</h2><span>Monthly average, '+c.period+'</span></div><div class="scroll"><table class="t n"><thead><tr><th></th><th>Per month</th></tr></thead><tbody>'+
+  PL.map(function(r){
+   if(r[1]==='hd')return HDS+r[0]+'</td></tr>';
+   return '<tr class="'+r[1]+'"><td>'+r[0]+'</td><td>'+cell(c.mo,L[r[2]])+'</td></tr>';}).join('')+
+  '</tbody></table></div><p class="note">Dollars a month, with % of net sales. '+BOOKS+'</p><p class="note">'+OWNER+'</p></div>';
  }
  if(view==='compare'){
-  $('#title').textContent='The three businesses, side by side';$('#subtitle').textContent='A typical month for each';
-  var lines=[['Net sales',function(q){return 100;},1],['Product and shipping',function(q){return q.x.cogs;}],['Advertising',function(q){return q.pl.ads;}],['Payroll and contractors',function(q){return q.pl.payroll;}],['Everything else',function(q){return q.x.opex-q.pl.ads-q.pl.payroll;}],['Net profit',function(q){return q.x.net;},1],['Owner’s pay + profit',function(q){return q.x.home;},1]];
+  $('#title').textContent='The three businesses, side by side';$('#subtitle').textContent='Monthly average of 12 months of books for each';
+  var lines=[['Net sales','ns',1],['Product cost and shipping','cogs'],['Gross profit','gp',1],['Advertising and fees','sell'],['Contribution margin','cm',1],['Payroll and contractors','payroll'],['Other operating expenses','oth'],['Net profit','net',1],['Owner’s pay + profit','home',1]];
+  var gv=function(q,k){return k==='sell'?q.x.sell:k==='oth'?q.x.run-q.pl.payroll:q.L[k];};
   html='<div class="panel">'+K.map(function(k){return '<div class="mrow"><b>'+k+'</b><span>'+C[k].match+'</span></div>';}).join('')+'</div>'+
-  '<div class="panel gap"><div class="scroll"><table class="t n"><thead><tr><th></th>'+K.map(function(k){return '<th>'+k+'</th>';}).join('')+'</tr></thead><tbody>'+
-  lines.map(function(l){return '<tr'+(l[2]?' class="sub"':'')+'><td>'+l[0]+'</td>'+K.map(function(k){var q=C[k];return '<td>'+cell(q.mo,l[1](q))+'</td>';}).join('')+'</tr>';}).join('')+
-  '</tbody></table></div></div>'+sameProfit()+
-  '<div class="panel gap"><div class="ptop"><h2 class="s">Where the sales come from</h2></div>'+
+  '<div class="panel gap"><div class="ptop"><h2 class="s">Profit and loss</h2><span>Dollars a month, with % of net sales</span></div><div class="scroll"><table class="t n"><thead><tr><th></th>'+K.map(function(k){return '<th>'+k+'<span class="thsub">'+C[k].short+'</span></th>';}).join('')+'</tr></thead><tbody>'+
+  lines.map(function(l){return '<tr'+(l[2]?' class="sub'+(l[1]==='net'?' key':'')+'"':'')+'><td>'+l[0]+'</td>'+K.map(function(k){var q=C[k];return '<td>'+cell(q.mo,gv(q,l[1]))+'</td>';}).join('')+'</tr>';}).join('')+
+  '</tbody></table></div>'+plNotes()+'</div>'+sameProfit()+
+  '<div class="panel gap"><div class="ptop"><h2 class="s">Where the sales come from</h2><span>Share of net sales</span></div>'+
   K.map(function(k){var ch=C[k].ch;return '<div class="srow"><b>'+k+'</b><div class="sbar">'+ch.map(function(r,i){return '<i style="width:'+r[1]+'%;opacity:'+(i?0.35:1)+'"></i>';}).join('')+'</div><div class="slab">'+ch.map(function(r){return r[1]+'% '+r[0];}).join(' · ')+'</div></div>';}).join('')+
   '</div>';
  }
