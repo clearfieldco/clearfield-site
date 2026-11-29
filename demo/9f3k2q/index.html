@@ -441,12 +441,13 @@ K.forEach(function(k){C[k].L=lines(C[k]);});
 var HDS='<tr><td colspan="9" class="hdrow">';
 
 // From gross sales to net profit, in dollars, for one comp. Every business shows every step.
-function walk(k){var q=C[k],p=q.pl,x=q.x,mo=q.mo,G=p.gross;
- var st=[['Gross sales',p.gross,null],['Net sales',100,['discounts and refunds',p.disc]],['Gross profit',x.gp,['product cost and shipping',x.cogs]],
+// Starts at net sales so every business shows the same four steps (discounts are in the P&L table below).
+function walk(k){var q=C[k],p=q.pl,x=q.x,mo=q.mo,G=100;
+ var st=[['Net sales',100,null],['Gross profit',x.gp,['product cost and shipping',x.cogs]],
   ['Contribution margin',x.cm,['advertising and payment fees',x.sell]],['Net profit',x.net,['payroll, software and other running costs',x.run]]];
  return '<div class="panel gap"><div class="ptop"><h2 class="s">From sales to profit</h2><span>Monthly average, '+q.period+'</span></div>'+
  st.map(function(r,i){return (r[2]?'<div class="wk-out"><span>−</span> '+usdc(mo*r[2][1]/100)+' '+r[2][0]+'</div>':'')+
-  '<div class="wk'+(i===st.length-1?' end':'')+(r[0]==='Contribution margin'?' cmk':'')+'"><span class="wl">'+r[0]+'</span><span class="wt"><i style="width:'+(r[1]/G*100).toFixed(1)+'%"></i></span><span class="wv n">'+usdc(mo*r[1]/100)+'<small>'+(i?pc(r[1]/G*100)+' of gross sales':'&nbsp;')+'</small></span></div>';}).join('')+
+  '<div class="wk'+(i===st.length-1?' end':'')+(r[0]==='Contribution margin'?' cmk':'')+'"><span class="wl">'+r[0]+'</span><span class="wt"><i style="width:'+(r[1]/G*100).toFixed(1)+'%"></i></span><span class="wv n">'+usdc(mo*r[1]/100)+'<small>'+(i?pc(r[1])+' of net sales':'after discounts')+'</small></span></div>';}).join('')+
  '<div class="cmx"><b>Contribution margin</b> is what’s left from sales after the costs that come with every order: the product, shipping, ads and payment fees. It pays for the team, software and everything else, and what remains is profit. Business '+k+' keeps <b>'+usdc(mo*x.cm/100)+' a month</b> this way, '+pc(x.cm)+' of net sales.</div>'+
  '<p class="wk-why">'+q.why+'</p></div>';}
 function shares(k){var q=C[k];
