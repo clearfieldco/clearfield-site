@@ -76,7 +76,9 @@
     # Only our own files, Google Fonts, the Kit sign-up call and Google Analytics may load.
     # Inline scripts are allowed because every page uses them; everything else is locked down.
     # Google Analytics domains follow Google's CSP guide for GA4.
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://app.kit.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+    # frame-src: Netlify's deploy-preview toolbar and Google's tag load in a small frame. Without this line the
+    # browser blocks them and draws a gray box with a file icon over the floating "Get your comps" bar.
+    Content-Security-Policy = "default-src 'self'; frame-src 'self' https://app.netlify.com https://td.doubleclick.net https://www.googletagmanager.com; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://app.kit.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
 
 [[headers]]
   for = "/thanks.html"
