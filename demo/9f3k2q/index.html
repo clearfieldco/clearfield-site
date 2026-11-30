@@ -280,6 +280,7 @@ h1,h2,h3,h4,summary,.s{text-wrap:balance}p,li,dd{text-wrap:pretty}.cnote{display
 .t tr.cmr td{background:#EEF2F7}
 .thsub{display:block;font-size:10.5px;letter-spacing:0;text-transform:none;font-weight:500;color:#536985;white-space:normal;max-width:130px;margin-left:auto}
 .t th.md,.t td.md{background:#FAFBFC}
+.t td.hdrow.hcol{text-align:right;white-space:nowrap}
 .t td.vs{font-weight:600;color:#536985}
 .t td.vs.more{color:#011543;font-weight:700}
 .cmx{margin:14px 0 0;padding:12px 14px;background:#F5F7FA;border-radius:4px;font-size:13.5px;line-height:21px;color:#17243A}
@@ -361,7 +362,7 @@ h1,h2,h3,h4,summary,.s{text-wrap:balance}p,li,dd{text-wrap:pretty}.cnote{display
 <section data-view="compare"></section>
 <section data-view="you"></section>
 
-<div class="powered"><span>Three real businesses, anonymized. Trailing 12 months of books.</span></div>
+<div class="powered"><span>Three real businesses, anonymized. Last 12 months of books.</span></div>
 </main>
 </div>
 
@@ -428,7 +429,7 @@ function usdT(n){var v=Math.round(Math.abs(n)/100)*100;return (n<0?'-':'')+'$'+v
 function ttm(mo,v){return usdT(mo*12*v/100);}
 function cellT(mo,v){return ttm(mo,v)+'<span class="sm">'+pc(v)+' · '+usdc(mo*v/100)+'/mo</span>';}
 var $=function(q){return document.querySelector(q);};
-var BOOKS='Each comp covers its trailing 12 months of books. Monthly avg is the 12-month total divided by 12.';
+var BOOKS='Each comp covers its last 12 months of books. Monthly avg is the full-year total divided by 12.';
 var OWNER='Net profit is after every cost, including any pay the owner already takes through the books. Owner’s pay + profit adds that pay back, so it shows everything the business puts in the owner’s pocket each month without counting it twice.';
 
 // The same P&L lines, in the same order, for every business and for you.
@@ -469,20 +470,20 @@ var HDS='<tr><td colspan="9" class="hdrow">';
 function walk(k){var q=C[k],p=q.pl,x=q.x,mo=q.mo,G=100;
  var st=[['Net sales',100,null],['Gross profit',x.gp,['product cost and shipping',x.cogs]],
   ['Contribution margin',x.cm,['advertising and payment fees',x.sell]],['Net profit',x.net,['payroll, software and other running costs',x.run]]];
- return '<div class="panel gap"><div class="ptop"><h2 class="s">From sales to profit</h2><span>Trailing 12 months, with monthly avg</span></div>'+
+ return '<div class="panel gap"><div class="ptop"><h2 class="s">From sales to profit</h2><span>Full year, with monthly avg</span></div>'+
  st.map(function(r,i){return (r[2]?'<div class="wk-out"><span>−</span> '+ttm(mo,r[2][1])+' '+r[2][0]+'</div>':'')+
   '<div class="wk'+(i===st.length-1?' end':'')+(r[0]==='Contribution margin'?' cmk':'')+'"><span class="wl">'+r[0]+'</span><span class="wt"><i style="width:'+(r[1]/G*100).toFixed(1)+'%"></i></span><span class="wv n">'+ttm(mo,r[1])+'<small>'+usdc(mo*r[1]/100)+'/mo'+(i?' · '+pc(r[1]):'')+'</small></span></div>';}).join('')+
  '<div class="cmx"><b>Contribution margin</b> is what’s left from sales after the costs that come with every order: the product, shipping, ads and payment fees. It pays for the team, software and everything else, and what remains is profit. Business '+k+' keeps <b>'+ttm(mo,x.cm)+'</b> over the 12 months this way ('+usdc(mo*x.cm/100)+' a month), '+pc(x.cm)+' of net sales.</div>'+
  '<p class="wk-why">'+q.why+'</p></div>';}
 function shares(k){var q=C[k],P=q.plat;
- return '<div class="panel gap"><div class="ptop"><h2 class="s">Sales by platform</h2><span>Trailing 12 months, with monthly avg</span></div><div class="sbar big">'+
+ return '<div class="panel gap"><div class="ptop"><h2 class="s">Sales by platform</h2><span>Full year, with monthly avg</span></div><div class="sbar big">'+
  q.ch.map(function(r,i){return '<i style="width:'+r[1]+'%;opacity:'+(i?0.4:1)+'"></i>';}).join('')+'</div>'+
  q.ch.map(function(r,i){return '<div class="legend-row"><span><i style="background:#011543;opacity:'+(i?0.4:1)+'"></i>'+r[0]+'</span><span class="n"><b>'+r[1]+'%</b> · '+ttm(q.mo,r[1])+' · '+usdc(q.mo*r[1]/100)+'/mo</span></div>';}).join('')+'</div>'+
- '<div class="panel gap"><div class="ptop"><h2 class="s">What stands out in the P&amp;L</h2><span>Trailing 12 months</span></div>'+P.flags.map(function(o){return '<div class="ins"><b>'+o[0]+'</b><p>'+o[1]+'</p></div>';}).join('')+'</div>';}
+ '<div class="panel gap"><div class="ptop"><h2 class="s">What stands out in the P&amp;L</h2><span>Last 12 months</span></div>'+P.flags.map(function(o){return '<div class="ins"><b>'+o[0]+'</b><p>'+o[1]+'</p></div>';}).join('')+'</div>';}
 function platCompare(){
  var plats=[];K.forEach(function(k){C[k].ch.forEach(function(r){var n=r[0].replace(' (subscriptions)','');if(plats.indexOf(n)<0)plats.push(n);});});
  var share=function(k,n){var v=0;C[k].ch.forEach(function(r){if(r[0].replace(' (subscriptions)','')===n)v=r[1];});return v;};
- return '<div class="panel gap"><div class="ptop"><h2 class="s">Sales by platform</h2><span>Trailing 12 months, with share and monthly avg</span></div>'+
+ return '<div class="panel gap"><div class="ptop"><h2 class="s">Sales by platform</h2><span>Full year, with share and monthly avg</span></div>'+
  K.map(function(k){var ch=C[k].ch;return '<div class="srow"><b>'+k+'</b><div class="sbar">'+ch.map(function(r,i){return '<i style="width:'+r[1]+'%;opacity:'+(i?0.35:1)+'"></i>';}).join('')+'</div><div class="slab">'+ch.map(function(r){return r[1]+'% '+r[0];}).join(' · ')+'</div></div>';}).join('')+
  '<div class="scroll" style="margin-top:12px"><table class="t n"><thead><tr><th></th>'+K.map(function(k){return '<th>'+k+'<span class="thsub">'+C[k].short+'</span></th>';}).join('')+'</tr></thead><tbody>'+
  plats.map(function(n){return '<tr><td>'+n+'</td>'+K.map(function(k){var v=share(k,n);return v?'<td>'+ttm(C[k].mo,v)+'<span class="sm">'+v+'% · '+usdc(C[k].mo*v/100)+'/mo</span></td>':'<td class="na">Not used</td>';}).join('')+'</tr>';}).join('')+
@@ -633,22 +634,22 @@ function R(){
  document.querySelectorAll('.nb').forEach(function(b){b.setAttribute('aria-current',b.dataset.go===view?'true':'false');});
  document.querySelectorAll('[data-view]').forEach(function(s){s.classList.toggle('on',s.dataset.view===view);});
  $('#tier').textContent=view==='pl'?'One Comp · $199':'Three Comps + Calculator · $399';
- if(profile){$('#title').textContent='Business '+comp+': '+c.title;$('#subtitle').textContent='Trailing 12 months of books, with the monthly average';}
+ if(profile){$('#title').textContent='Business '+comp+': '+c.title;$('#subtitle').textContent='Last 12 months of books, full year and monthly average';}
  var html='';
  if(view==='pl'){
   var L=c.L;
-  html=matchLine(comp)+shares(comp)+walk(comp)+'<div class="panel gap"><div class="ptop"><h2 class="s">Profit and loss</h2><span>Trailing 12 months</span></div><div class="scroll"><table class="t n"><thead><tr><th></th><th>TTM</th><th>Monthly avg</th></tr></thead><tbody>'+
-  PL.map(function(r){
-   if(r[1]==='hd')return HDS+r[0]+'</td></tr>';
+  html=matchLine(comp)+shares(comp)+walk(comp)+'<div class="panel gap"><div class="ptop"><h2 class="s">Profit and loss</h2></div><div class="scroll"><table class="t n"><tbody>'+
+  PL.map(function(r,i){
+   if(r[1]==='hd')return i===0?'<tr><td class="hdrow">'+r[0]+'</td><td class="hdrow hcol">Full year</td><td class="hdrow hcol">Monthly avg</td></tr>':'<tr><td colspan="3" class="hdrow">'+r[0]+'</td></tr>';
    return '<tr class="'+r[1]+'"><td>'+r[0]+'</td><td>'+ttm(c.mo,L[r[2]])+'<span class="sm">'+pc(L[r[2]])+'</span></td><td>'+usdc(c.mo*L[r[2]]/100)+'</td></tr>';}).join('')+
-  '</tbody></table></div><p class="note">Trailing 12 months in dollars, with % of net sales, next to the monthly average. '+BOOKS+'</p><p class="note">'+OWNER+'</p></div>';
+  '</tbody></table></div><p class="note">Full year in dollars, with % of net sales, next to the monthly average. '+BOOKS+'</p><p class="note">'+OWNER+'</p></div>';
  }
  if(view==='compare'){
-  $('#title').textContent='The three businesses, side by side';$('#subtitle').textContent='Trailing 12 months of books for each, with the monthly average';
+  $('#title').textContent='The three businesses, side by side';$('#subtitle').textContent='Last 12 months of books for each, full year and monthly average';
   var lines=[['Net sales','ns',1],['Product cost and shipping','cogs'],['Gross profit','gp',1],['Advertising and fees','sell'],['Contribution margin','cm',1],['Payroll and contractors','payroll'],['Other operating expenses','oth'],['Net profit','net',1],['Owner’s pay + profit','home',1]];
   var gv=function(q,k){return k==='sell'?q.x.sell:k==='oth'?q.x.run-q.pl.payroll:q.L[k];};
   html='<div class="panel">'+K.map(function(k){return '<div class="mrow"><b>'+k+'</b><span>'+C[k].match+'</span></div>';}).join('')+'</div>'+platCompare()+
-  '<div class="panel gap"><div class="ptop"><h2 class="s">Profit and loss</h2><span>Trailing 12 months, with % of net sales and monthly avg</span></div><div class="scroll"><table class="t n"><thead><tr><th></th>'+K.map(function(k){return '<th>'+k+'<span class="thsub">'+C[k].short+'</span></th>';}).join('')+'</tr></thead><tbody>'+
+  '<div class="panel gap"><div class="ptop"><h2 class="s">Profit and loss</h2><span>Full year, with % of net sales and monthly avg</span></div><div class="scroll"><table class="t n"><thead><tr><th></th>'+K.map(function(k){return '<th>'+k+'<span class="thsub">'+C[k].short+'</span></th>';}).join('')+'</tr></thead><tbody>'+
   lines.map(function(l){return '<tr'+(l[2]?' class="sub'+(l[1]==='net'?' key':'')+'"':'')+'><td>'+l[0]+'</td>'+K.map(function(k){var q=C[k];return '<td>'+cellT(q.mo,gv(q,l[1]))+'</td>';}).join('')+'</tr>';}).join('')+
   '</tbody></table></div>'+plNotes()+'</div>'+sameProfit();
  }
