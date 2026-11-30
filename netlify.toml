@@ -72,6 +72,13 @@
   status = 404
   force = true
 
+# The order page lives at /order. Old /order.html links (query string kept) go there.
+[[redirects]]
+  from = "/order.html"
+  to = "/order"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -96,7 +103,12 @@
     X-Robots-Tag = "noindex"
 
 [[headers]]
-  for = "/order.html"
+  for = "/order/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/order"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
