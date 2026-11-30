@@ -13,7 +13,7 @@
 //      in case one is ever linked directly.
 // Set PROGRAM to the public program ID from Affonso. A placeholder means off.
 (function(){
-  var PROGRAM='__AFFONSO_PROGRAM_ID__', DAYS='120';
+  var PROGRAM='cmx2mei83001nhs7rn5ti82cq', DAYS='120';
   if(!PROGRAM||PROGRAM.indexOf('__')===0)return;
 
   var s=document.createElement('script');
