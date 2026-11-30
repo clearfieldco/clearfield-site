@@ -309,6 +309,9 @@ h1,h2,h3,h4,summary,.s{text-wrap:balance}p,li,dd{text-wrap:pretty}.cnote{display
 .g2e.gap{margin-top:16px}
 @media (max-width:1100px){.ygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.glance .gk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.ygrid{grid-template-columns:minmax(0,1fr)}.gbar{grid-template-columns:118px minmax(0,1fr) 48px;gap:8px;font-size:12px}.glance .gk strong{font-size:20px;line-height:28px}.gsay{font-size:13.5px}.thsub{max-width:none}.hact{margin-top:10px}}
+
+.plead{margin:14px 0 0;font-size:14px;line-height:22px;color:#17243A}
+.callout .grow b{color:#011543}
 @media print{.glance .gk{grid-template-columns:repeat(4,minmax(0,1fr)) !important}}
 </style>
 <script src="/assets/analytics.js" async></script>
@@ -343,7 +346,7 @@ h1,h2,h3,h4,summary,.s{text-wrap:balance}p,li,dd{text-wrap:pretty}.cnote{display
 
 <main id="main">
 <div class="printhead"><img src="/assets/clearfield-wordmark.png" alt="Clearfield &amp; Co."><span id="printdate"></span></div>
-<div class="cnote" role="note" aria-label="Confidentiality and the Clearfield Guarantee"><div class="cconf"><h2 class="s">Comp identities are confidential.</h2><p>You get the full books, never the name on the door.</p></div><div class="cseal"><svg class="sealsvg" viewBox="0 0 100 100" role="img" aria-label="Clearfield Guarantee seal" font-family="'Libre Caslon Text',Georgia,serif" fill="#011543"><defs><path id="sBot" d="M10.5,50 a39.5,39.5 0 0,0 79,0"/></defs><circle cx="50" cy="50" r="46.5" fill="none" stroke="#011543" stroke-width="1.2"/><text x="50" y="66" text-anchor="middle" font-size="60">C</text><polygon points="19.00,40.80 17.96,43.57 15.01,43.70 17.32,45.55 16.53,48.40 19.00,46.76 21.47,48.40 20.68,45.55 22.99,43.70 20.04,43.57"/><polygon points="81.00,40.80 79.96,43.57 77.01,43.70 79.32,45.55 78.53,48.40 81.00,46.76 83.47,48.40 82.68,45.55 84.99,43.70 82.04,43.57"/><text font-size="8" letter-spacing="0.4" text-anchor="middle"><textPath href="#sBot" startOffset="50%">CLEARFIELD GUARANTEE</textPath></text></svg><div><div class="s sealt">Clearfield Guarantee</div><p>Every comp is accurate and drawn from the real books of a business that has sold or is on the market.</p></div></div></div>
+<div class="cnote" role="note" aria-label="Confidentiality and the Clearfield Guarantee"><div class="cconf"><h2 class="s">Comp identities are confidential.</h2><p>You get the full books, never the name on the door.</p></div><div class="cseal"><svg class="sealsvg" viewBox="0 0 100 100" role="img" aria-label="Clearfield Guarantee seal" font-family="'Libre Caslon Text',Georgia,serif" fill="#011543"><defs><path id="sBot" d="M10.5,50 a39.5,39.5 0 0,0 79,0"/></defs><circle cx="50" cy="50" r="46.5" fill="none" stroke="#011543" stroke-width="1.2"/><text x="50" y="66" text-anchor="middle" font-size="60">C</text><polygon points="19.00,40.80 17.96,43.57 15.01,43.70 17.32,45.55 16.53,48.40 19.00,46.76 21.47,48.40 20.68,45.55 22.99,43.70 20.04,43.57"/><polygon points="81.00,40.80 79.96,43.57 77.01,43.70 79.32,45.55 78.53,48.40 81.00,46.76 83.47,48.40 82.68,45.55 84.99,43.70 82.04,43.57"/><text font-size="8" letter-spacing="0.4" text-anchor="middle"><textPath href="#sBot" startOffset="50%">CLEARFIELD GUARANTEE</textPath></text></svg><div><div class="s sealt">Clearfield Guarantee</div><p>Every comp is accurate and drawn from the real books of a business that has sold or been on the market within the last 18 months.</p></div></div></div>
 <div class="head">
 <div>
 <h1 class="s" id="title">Business A</h1>
@@ -375,21 +378,48 @@ h1,h2,h3,h4,summary,.s{text-wrap:balance}p,li,dd{text-wrap:pretty}.cnote{display
 // Example data. Every P&L number is dollars out of each $100 of net sales.
 // Each comp is the monthly average of 12 months of its books (books over listings, shown in USD).
 var C={
-A:{title:'Superfood powders, sold mostly to health stores',short:'Superfood powders',period:'Jul 2025 to Jun 2026',sales:'$15K to $20K',mo:17190,
- pl:{gross:100.0,disc:0.0,product:17.69,ship:5.90,ads:8.09,payroll:3.43,proc:1.76,platform:0.0,software:6.19,rent:0.0,prof:1.65,other:9.45,addbacks:4.49},
- ch:[['Stores (wholesale)',82],['Own website',18]],
- match:'Organic superfood powders, keeps about $7.9K a month on $17K in sales, 6 years in',
- why:'Most sales go to health stores in bulk orders, so a store rep wins the sale instead of an ad. Advertising is about 8% of net sales, the lowest of the three, and no one is paid to pack boxes because a warehouse partner ships every order. It keeps the most of each dollar but sells the least.'},
-B:{title:'Pain-relief pillows, sold through social media ads',short:'Pain-relief pillows',period:'Nov 2025 to Oct 2026',sales:'$75K to $85K',mo:78510,
+A:{title:'Pain management products, sold through social media ads',short:'Pain management',sales:'$75K to $85K',mo:78510,
  pl:{gross:120.70,disc:20.70,product:24.86,ship:17.43,ads:32.87,payroll:2.89,proc:3.06,platform:3.14,software:0.45,rent:0.0,prof:0.41,other:0.30,addbacks:1.74},
  ch:[['Own website',87],['Amazon',13]],
- match:'Pillows and insoles for people with chronic pain, keeps about $11.4K a month on $79K in sales',
- why:'Nearly every order is won on paid social, and a large, bulky product ships from overseas. Ads take a third of net sales and shipping another sixth. Discounts and refunds run about 17% of gross sales, high for a product that has to be slept on to be judged. So B sells the most of the three and keeps less than C.'},
-C:{title:'Daily health supplement, sold by subscription',short:'Subscription supplement',period:'Nov 2025 to Oct 2026',sales:'$60K to $70K',mo:65210,
+ match:'Pain management products, non-subscription, keeps about $11.4K a month on $79K in sales',
+ why:'Nearly every order is won on paid social, and a bulky product ships from an overseas warehouse. Ads take a third of net sales and shipping another sixth. Discounts and refunds run about 17% of gross sales, high for a product customers have to try at home before they can judge it. So A sells the most of the three and keeps less than B.',
+ plat:{lead:'The owner has been moving sales off Amazon and onto the brand’s own website. Amazon was about 27% of sales in the year before these 12 months, 13% during them, and nothing by the end. The Amazon account is still open and in good standing.',
+  trend:{t:'Amazon’s share of sales',r:[['The year before',27,'27%'],['These 12 months',13,'13%'],['Today',0,'0%']]},
+  lesson:'Has run Amazon and left it. One website and one ad platform now carry every sale.',
+  opp:[['Restart Amazon','It was about a quarter of sales a year earlier and the account is still in good standing, so a buyer could relaunch without building a marketplace history from scratch.'],
+   ['Sell to stores','Specialty retailers have stocked the product before. Store orders come without ad spend, at a lower price per unit.'],
+   ['Try a second ad platform','Every ad dollar goes to one social platform. Search ads, video and product review sites have never been tested.']],
+  risk:[['One ad platform finds nearly every customer','Ads take $32.90 of every $100 in net sales. If that platform gets more expensive, profit falls dollar for dollar.'],
+   ['Everything sells through one storefront','With Amazon gone, the website carries all of the sales. A site, payment or shipping problem stops the whole business until it’s fixed.'],
+   ['Shipping is the second biggest cost','Orders ship from overseas, and shipping takes $17.40 of every $100. A domestic warehouse is the clearest lever, and also a project the buyer has to run.']]}},
+B:{title:'Health supplement, sold by subscription',short:'Subscription supplement',sales:'$60K to $70K',mo:65210,
  pl:{gross:104.54,disc:4.54,product:5.22,ship:16.32,ads:50.85,payroll:0.45,proc:5.41,platform:0.0,software:1.06,rent:0.0,prof:0.0,other:0.0,addbacks:0.0},
  ch:[['Own website (subscriptions)',100]],
- match:'Women’s health supplement, keeps about $13.5K a month on $65K in sales, about a year in',
- why:'The capsules cost about 5 cents of every sales dollar to make, so nearly all the money goes to finding customers. Ads take about half of net sales, the highest of the three. Subscriptions bring each customer back every month without paying for the sale again, which is why C sells less than B and keeps more.'}
+ match:'Health supplement, subscription business, keeps about $13.5K a month on $65K in sales, under 2 years in',
+ why:'The product costs about 5 cents of every sales dollar to make, so nearly all the money goes to finding customers. Ads take about half of net sales, the highest of the three. Subscriptions bring each customer back every month without paying for the sale again, which is why B sells less than A and keeps more.',
+ plat:{lead:'Every sale happens on the brand’s own website, and nearly every new subscriber comes from paid social ads. Late in these 12 months the owner cut ad spend by about 85%. Monthly sales fell by about a third over the next three months while monthly profit more than doubled, because subscribers kept paying.',
+  trend:{t:'A month before the ad cut, and three months after',r:[['Sales, before',73.1,'$73.1K'],['Sales, after',46.8,'$46.8K'],['Ads, before',38.3,'$38.3K'],['Ads, after',5.9,'$5.9K'],['Profit, before',10.8,'$10.8K'],['Profit, after',25.6,'$25.6K']]},
+  lesson:'Has never left its own website. Repeat billing held profit up when ads stopped, while sales slid.',
+  opp:[['Add Amazon with repeat delivery','Amazon is untested. Its subscribe-and-save option fits a daily supplement, though Amazon keeps a 15% referral fee on most supplement sales over $10, before fulfillment fees.'],
+   ['Sell more to the people already subscribed','A second product is made and ready but has never been marketed. Offering it to current subscribers adds sales without paying for new customers.'],
+   ['Stores and pharmacies','Wholesale is untouched. It would lower the share of sales that depends on ads.']],
+  risk:[['One ad platform brings in nearly every subscriber','Ads take $50.80 of every $100 in net sales. If that platform’s costs rise or the ad account has a problem, new subscribers slow right away.'],
+   ['Today’s profit is partly the ad cut','Profit went up when ads were cut, but sales have been falling since. A buyer should look at how long subscribers stay before counting on the current month.'],
+   ['One storefront, one checkout','Every subscription renews through one website and one payment setup, so a processor or site problem touches every customer at once.']]}},
+C:{title:'Nutrition products, sold mostly to health stores',short:'Nutrition products',sales:'$15K to $20K',mo:17190,
+ pl:{gross:100.0,disc:0.0,product:17.69,ship:5.90,ads:8.09,payroll:3.43,proc:1.76,platform:0.0,software:6.19,rent:0.0,prof:1.65,other:9.45,addbacks:4.49},
+ ch:[['Stores (wholesale)',82],['Own website',18]],
+ match:'Nutrition products, non-subscription, sold mostly wholesale, keeps about $7.9K a month on $17K in sales, 5+ years in',
+ why:'Most sales go to health stores in bulk orders, so a store rep wins the sale instead of an ad. Advertising is about 8% of net sales, the lowest of the three, and no one is paid to pack boxes because a warehouse partner ships every order. It keeps the most of each dollar but sells the least.',
+ plat:{lead:'Most sales go through one distributor to several hundred independent health stores. The website is the smaller side of the business. Compared with the year before, sales fell about 15% while ad spend was cut by more than half.',
+  trend:{t:'The year before and these 12 months, per month',r:[['Sales, the year before',20.1,'$20.1K'],['Sales, these 12 months',17.2,'$17.2K'],['Ads, the year before',3.2,'$3.2K'],['Ads, these 12 months',1.4,'$1.4K']]},
+  lesson:'Stores bring the sales instead of ads, but one distributor holds most of them. Marketplaces are untouched.',
+  opp:[['Amazon and other marketplaces','Amazon, TikTok Shop and the other marketplaces are untouched. A buyer who knows them starts with a proven product and stores that already reorder it.'],
+   ['Bigger retail chains','National pharmacy and grocery chains are a larger version of what already works. Some products need a health registration before those chains will stock them, so it’s slow to start.'],
+   ['Grow the website again','The owner’s channel figures show the website keeps about 59% gross margin against 71% for store orders. Ads were cut by more than half, so the website has room to grow back with spend.']],
+  risk:[['One distributor carries most of the sales','About 82% of sales go through a single distributor. Losing that one relationship would take most of the business with it.'],
+   ['Stores buy on credit','In the year before these 12 months, one unpaid store account cost about 2% of a year’s sales. A buyer should check payment terms and who owes what at the sale.'],
+   ['Product cost looks low partly because stock grew','Stock on hand rose during the year, which lowers product cost on paper. Count the inventory before relying on the profit figure.']]}}
 };
 var K=['A','B','C'];
 // cogs = product + shipping. Contribution margin = what's left after the costs that come with every order
@@ -404,7 +434,6 @@ function sgn(n){return (n>=0?'+':'-')+'$'+Math.round(Math.abs(n)).toLocaleString
 function pc(n){return (n<0?'-':'')+(Math.round(Math.abs(n)*10)/10).toFixed(1)+'%';}
 function cell(mo,v){return usdc(mo*v/100)+'<span class="sm">'+pc(v)+'</span>';}
 var $=function(q){return document.querySelector(q);};
-var PERIODS='A covers Jul 2025 to Jun 2026. B and C cover Nov 2025 to Oct 2026.';
 var BOOKS='Each comp is the monthly average of 12 months of its books, with nothing material left out.';
 var OWNER='Net profit is after every cost, including any pay the owner already takes through the books. Owner’s pay + profit adds that pay back, so it shows everything the business puts in the owner’s pocket each month without counting it twice.';
 
@@ -446,22 +475,36 @@ var HDS='<tr><td colspan="9" class="hdrow">';
 function walk(k){var q=C[k],p=q.pl,x=q.x,mo=q.mo,G=100;
  var st=[['Net sales',100,null],['Gross profit',x.gp,['product cost and shipping',x.cogs]],
   ['Contribution margin',x.cm,['advertising and payment fees',x.sell]],['Net profit',x.net,['payroll, software and other running costs',x.run]]];
- return '<div class="panel gap"><div class="ptop"><h2 class="s">From sales to profit</h2><span>Monthly average, '+q.period+'</span></div>'+
+ return '<div class="panel gap"><div class="ptop"><h2 class="s">From sales to profit</h2><span>Monthly average of 12 months</span></div>'+
  st.map(function(r,i){return (r[2]?'<div class="wk-out"><span>−</span> '+usdc(mo*r[2][1]/100)+' '+r[2][0]+'</div>':'')+
   '<div class="wk'+(i===st.length-1?' end':'')+(r[0]==='Contribution margin'?' cmk':'')+'"><span class="wl">'+r[0]+'</span><span class="wt"><i style="width:'+(r[1]/G*100).toFixed(1)+'%"></i></span><span class="wv n">'+usdc(mo*r[1]/100)+'<small>'+(i?pc(r[1])+' of net sales':'after discounts')+'</small></span></div>';}).join('')+
  '<div class="cmx"><b>Contribution margin</b> is what’s left from sales after the costs that come with every order: the product, shipping, ads and payment fees. It pays for the team, software and everything else, and what remains is profit. Business '+k+' keeps <b>'+usdc(mo*x.cm/100)+' a month</b> this way, '+pc(x.cm)+' of net sales.</div>'+
  '<p class="wk-why">'+q.why+'</p></div>';}
-function shares(k){var q=C[k];
- return '<div class="panel gap"><div class="ptop"><h2 class="s">Where the sales come from</h2><span>Share of net sales</span></div><div class="sbar big">'+
+function shares(k){var q=C[k],P=q.plat,mx=Math.max.apply(null,P.trend.r.map(function(r){return r[1];}).concat([1]));
+ return '<div class="panel gap"><div class="ptop"><h2 class="s">Sales by platform</h2><span>Share of net sales, dollars a month</span></div><div class="sbar big">'+
  q.ch.map(function(r,i){return '<i style="width:'+r[1]+'%;opacity:'+(i?0.4:1)+'"></i>';}).join('')+'</div>'+
- q.ch.map(function(r,i){return '<div class="legend-row"><span><i style="background:#011543;opacity:'+(i?0.4:1)+'"></i>'+r[0]+'</span><span class="n"><b>'+r[1]+'%</b> · '+usdc(q.mo*r[1]/100)+' a month</span></div>';}).join('')+'</div>';}
+ q.ch.map(function(r,i){return '<div class="legend-row"><span><i style="background:#011543;opacity:'+(i?0.4:1)+'"></i>'+r[0]+'</span><span class="n"><b>'+r[1]+'%</b> · '+usdc(q.mo*r[1]/100)+' a month</span></div>';}).join('')+
+ '<p class="plead">'+P.lead+'</p><div class="lb" style="margin:14px 0 6px">'+P.trend.t+'</div>'+
+ P.trend.r.map(function(r){return '<div class="gbar"><span>'+r[0]+'</span><span class="tr"><i style="width:'+(r[1]/mx*100).toFixed(1)+'%"></i></span><b class="n">'+r[2]+'</b></div>';}).join('')+'</div>'+
+ '<div class="g2e grid gap"><div class="callout fa"><div class="lb">Platform opportunities</div>'+P.opp.map(function(o){return '<div class="grow"><b>'+o[0]+'.</b> '+o[1]+'</div>';}).join('')+'</div>'+
+ '<div class="callout fl"><div class="lb">Platform risks</div>'+P.risk.map(function(o){return '<div class="grow"><b>'+o[0]+'.</b> '+o[1]+'</div>';}).join('')+'</div></div>';}
+function platCompare(){
+ var plats=[];K.forEach(function(k){C[k].ch.forEach(function(r){var n=r[0].replace(' (subscriptions)','');if(plats.indexOf(n)<0)plats.push(n);});});
+ var share=function(k,n){var v=0;C[k].ch.forEach(function(r){if(r[0].replace(' (subscriptions)','')===n)v=r[1];});return v;};
+ return '<div class="panel gap"><div class="ptop"><h2 class="s">Sales by platform</h2><span>Dollars a month, with share of net sales</span></div>'+
+ K.map(function(k){var ch=C[k].ch;return '<div class="srow"><b>'+k+'</b><div class="sbar">'+ch.map(function(r,i){return '<i style="width:'+r[1]+'%;opacity:'+(i?0.35:1)+'"></i>';}).join('')+'</div><div class="slab">'+ch.map(function(r){return r[1]+'% '+r[0];}).join(' · ')+'</div></div>';}).join('')+
+ '<div class="scroll" style="margin-top:12px"><table class="t n"><thead><tr><th></th>'+K.map(function(k){return '<th>'+k+'<span class="thsub">'+C[k].short+'</span></th>';}).join('')+'</tr></thead><tbody>'+
+ plats.map(function(n){return '<tr><td>'+n+'</td>'+K.map(function(k){var v=share(k,n);return v?'<td>'+usdc(C[k].mo*v/100)+'<span class="sm">'+v+'%</span></td>':'<td class="na">Not used</td>';}).join('')+'</tr>';}).join('')+
+ '</tbody></table></div><div class="lb" style="margin:16px 0 4px">What each mix tells you</div>'+
+ K.map(function(k){return '<div class="mrow"><b>'+k+'</b><span>'+C[k].plat.lesson+'</span></div>';}).join('')+
+ '<p class="note">Thinking about adding a platform? These three cover both sides of it. A has run Amazon and moved off it, B has only ever sold on its own website, and C sells through stores instead of ads. Open each business for its platform opportunities and risks.</p></div>';}
 function rng(f,u){var v=K.map(function(k){return f(C[k]);}),a=Math.min.apply(null,v),b=Math.max.apply(null,v);return u?usdc(a)+' to '+usdc(b):pc(a)+' to '+pc(b);}
 function sameProfit(){
  return '<div class="panel gap"><div class="ptop"><h2 class="s">Same profit, very different sales</h2></div><div class="edu">'+
  '<p>All three keep '+rng(function(q){return q.mo*q.x.net/100;},1)+' a month. To get there, they sell anywhere from '+rng(function(q){return q.mo;},1)+'.</p>'+
- '<p>A sells to stores, B wins each order with ads, and C sells subscriptions. Each spends its money in different places, so sales can be far apart while profit lands close. That’s why we match you on profit, not sales.</p></div></div>';}
+ '<p>A wins each order with ads, B sells subscriptions, and C sells mostly to stores. Each spends its money in different places, so sales can be far apart while profit lands close. That’s why we match you on profit, not sales.</p></div></div>';}
 function matchLine(k){return '<div class="match"><span class="mlb">Matched to you</span><span>'+C[k].match+'</span></div>';}
-function plNotes(){return '<p class="note">'+BOOKS+' '+PERIODS+'</p><p class="note">'+OWNER+'</p>';}
+function plNotes(){return '<p class="note">'+BOOKS+'</p><p class="note">'+OWNER+'</p>';}
 
 var comp='A',view='pl';
 var VIEWNAME={pl:'Profit and loss',compare:'Side by side',you:'Calculator'};
@@ -548,7 +591,7 @@ function renderTable(){
  if(!bad.length)bad.push('Every cost is at or below the median comp.');
  var find='<div class="g2e grid gap"><div class="callout fa"><div class="lb">Where you’re ahead</div>'+good.map(function(s){return '<div class="grow">'+s+'</div>';}).join('')+'</div>'+
  '<div class="callout fl"><div class="lb">Where to look</div>'+bad.map(function(s){return '<div class="grow">'+s+'</div>';}).join('')+
- '<div class="grow sm2">The comps sell in different ways (stores, ads, subscriptions), so some differences come from how a business sells, not how well it’s run. Compare each line with the business most like yours.</div></div></div>';
+ '<div class="grow sm2">The comps sell in different ways (ads, subscriptions, stores), so some differences come from how a business sells, not how well it’s run. Compare each line with the business most like yours.</div></div></div>';
  box.innerHTML=find+'<div class="panel gap yt"><div class="ptop"><h2 class="s">You vs. the comps</h2><span>Dollars a month at your sales, with % of net sales</span></div><div class="scroll"><table class="t n"><thead><tr><th></th><th class="you">You</th>'+K.map(function(k){return '<th>'+k+'<span class="thsub">'+C[k].short+'</span></th>';}).join('')+'<th class="md">Median comp</th><th>Compared to median</th></tr></thead><tbody>'+body+
  '</tbody></table></div><p class="note">The median comp is the middle of the three on each line, so it can be a different business from line to line. Comp dollars are scaled to your net sales so you can compare like for like. That’s a comparison, not a forecast: fixed costs like rent and accounting don’t rise and fall with sales.</p>'+plNotes()+'</div>';
 }
@@ -599,11 +642,11 @@ function R(){
  document.querySelectorAll('.nb').forEach(function(b){b.setAttribute('aria-current',b.dataset.go===view?'true':'false');});
  document.querySelectorAll('[data-view]').forEach(function(s){s.classList.toggle('on',s.dataset.view===view);});
  $('#tier').textContent=view==='pl'?'One Comp · $199':'Three Comps + Calculator · $399';
- if(profile){$('#title').textContent='Business '+comp+': '+c.title;$('#subtitle').textContent='Monthly average of 12 months of books, '+c.period;}
+ if(profile){$('#title').textContent='Business '+comp+': '+c.title;$('#subtitle').textContent='Monthly average of 12 months of books';}
  var html='';
  if(view==='pl'){
   var L=c.L;
-  html=matchLine(comp)+walk(comp)+shares(comp)+'<div class="panel gap"><div class="ptop"><h2 class="s">Profit and loss</h2><span>Monthly average, '+c.period+'</span></div><div class="scroll"><table class="t n"><thead><tr><th></th><th>Per month</th></tr></thead><tbody>'+
+  html=matchLine(comp)+shares(comp)+walk(comp)+'<div class="panel gap"><div class="ptop"><h2 class="s">Profit and loss</h2><span>Monthly average of 12 months</span></div><div class="scroll"><table class="t n"><thead><tr><th></th><th>Per month</th></tr></thead><tbody>'+
   PL.map(function(r){
    if(r[1]==='hd')return HDS+r[0]+'</td></tr>';
    return '<tr class="'+r[1]+'"><td>'+r[0]+'</td><td>'+cell(c.mo,L[r[2]])+'</td></tr>';}).join('')+
@@ -613,13 +656,10 @@ function R(){
   $('#title').textContent='The three businesses, side by side';$('#subtitle').textContent='Monthly average of 12 months of books for each';
   var lines=[['Net sales','ns',1],['Product cost and shipping','cogs'],['Gross profit','gp',1],['Advertising and fees','sell'],['Contribution margin','cm',1],['Payroll and contractors','payroll'],['Other operating expenses','oth'],['Net profit','net',1],['Owner’s pay + profit','home',1]];
   var gv=function(q,k){return k==='sell'?q.x.sell:k==='oth'?q.x.run-q.pl.payroll:q.L[k];};
-  html='<div class="panel">'+K.map(function(k){return '<div class="mrow"><b>'+k+'</b><span>'+C[k].match+'</span></div>';}).join('')+'</div>'+
+  html='<div class="panel">'+K.map(function(k){return '<div class="mrow"><b>'+k+'</b><span>'+C[k].match+'</span></div>';}).join('')+'</div>'+platCompare()+
   '<div class="panel gap"><div class="ptop"><h2 class="s">Profit and loss</h2><span>Dollars a month, with % of net sales</span></div><div class="scroll"><table class="t n"><thead><tr><th></th>'+K.map(function(k){return '<th>'+k+'<span class="thsub">'+C[k].short+'</span></th>';}).join('')+'</tr></thead><tbody>'+
   lines.map(function(l){return '<tr'+(l[2]?' class="sub'+(l[1]==='net'?' key':'')+'"':'')+'><td>'+l[0]+'</td>'+K.map(function(k){var q=C[k];return '<td>'+cell(q.mo,gv(q,l[1]))+'</td>';}).join('')+'</tr>';}).join('')+
-  '</tbody></table></div>'+plNotes()+'</div>'+sameProfit()+
-  '<div class="panel gap"><div class="ptop"><h2 class="s">Where the sales come from</h2><span>Share of net sales</span></div>'+
-  K.map(function(k){var ch=C[k].ch;return '<div class="srow"><b>'+k+'</b><div class="sbar">'+ch.map(function(r,i){return '<i style="width:'+r[1]+'%;opacity:'+(i?0.35:1)+'"></i>';}).join('')+'</div><div class="slab">'+ch.map(function(r){return r[1]+'% '+r[0];}).join(' · ')+'</div></div>';}).join('')+
-  '</div>';
+  '</tbody></table></div>'+plNotes()+'</div>'+sameProfit();
  }
  if(view==='you'){
   $('#title').textContent='Clearfield Comps calculator';$('#subtitle').textContent='Your P&L next to A, B and C, in dollars a month at your sales';
