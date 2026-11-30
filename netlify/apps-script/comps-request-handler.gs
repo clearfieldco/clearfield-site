@@ -62,7 +62,9 @@ const LINKS = {
 // 'Monthly profit' and 'Category' are last so existing sheets keep their columns: add those headers to row 1 by hand.
 const COLUMNS = ['Received', 'Name', 'Email', 'Website', 'Monthly revenue', 'What they sell',
   'Where they sell', 'Package chosen', 'Recommended', 'Wants to know', 'Confirmation sent',
-  'Follow-up 1', 'Follow-up 2', 'Follow-up 3', 'Paid', 'Package paid', 'Amount', 'Outcome / objection', 'Monthly profit', 'Category'];
+  'Follow-up 1', 'Follow-up 2', 'Follow-up 3', 'Paid', 'Package paid', 'Amount', 'Outcome / objection', 'Monthly profit', 'Category', 'Referral'];
+// 'Referral' is the Affonso referral ID when the buyer came from a partner link. It rides on every
+// Stripe link we send them as client_reference_id, so Affonso credits the partner. Add the header by hand.
 
 function setup() {
   const ss = SpreadsheetApp.create('Comps requests');
@@ -96,18 +98,18 @@ function doPost(e) {
 function handleRequest(email, d) {
   const r = {
     name: clean(d.name, 80), website: clean(d.website, 200), revenue: clean(d.monthly_revenue, 40), profit: clean(d.monthly_profit, 40) || 'Not given',
-    category: clean(d.category, 60), niche: clean(d.niche, 120), channel: clean(d.sales_channel, 80), pkg: clean(d.package, 40) || 'Not sure yet',
+    category: clean(d.category, 60), ref: referral(d.affonso_referral), niche: clean(d.niche, 120), channel: clean(d.sales_channel, 80), pkg: clean(d.package, 40) || 'Not sure yet',
   };
   const first = (r.name.split(/\s+/)[0] || 'there');
   const rec = recommend(r.pkg, r.revenue);
   // 1. Draft your first reply. Nothing is sent to the buyer automatically.
   const subject = 'Your comps for ' + (r.website || 'your business');
-  GmailApp.createDraft(email, subject, confirmation(first, r, rec, email), { name: FROM_NAME });
+  GmailApp.createDraft(email, subject, confirmation(first, r, rec, email, r.ref), { name: FROM_NAME });
 
   // 2. Log it.
   // cell() stops a typed value like "=IMPORTXML(...)" from running as a formula in the sheet.
   sheet().appendRow([new Date(), cell(r.name), cell(email), cell(r.website), cell(r.revenue), cell(r.niche),
-    cell(r.channel), cell(r.pkg), rec, '', '', '', '', '', '', '', '', '', cell(r.profit), cell(r.category)]);
+    cell(r.channel), cell(r.pkg), rec, '', '', '', '', '', '', '', '', '', cell(r.profit), cell(r.category), r.ref]);
   return { ok: true };
 }
 
@@ -132,12 +134,19 @@ function recommend(pkg, revenue) {
   return 'Three Comps + Calculator';
 }
 
-function payLink(pkg, email) {
+function payLink(pkg, email, ref) {
   const base = LINKS[pkg];
-  return base ? base + '?prefilled_email=' + encodeURIComponent(email) : '';
+  if (!base) return '';
+  return base + '?prefilled_email=' + encodeURIComponent(email) + (ref ? '&client_reference_id=' + ref : '');
 }
 
-function confirmation(first, r, rec, email) {
+// Affonso referral IDs only; Stripe allows letters, numbers, dashes and underscores.
+function referral(v) {
+  const s = String(v || '').trim();
+  return /^[A-Za-z0-9_-]{1,200}$/.test(s) ? s : '';
+}
+
+function confirmation(first, r, rec, email, ref) {
   const big = /\$50K to \$100K|over/i.test(r.revenue);
   const lines = [
     'Hi ' + first + ',',
@@ -153,20 +162,21 @@ function confirmation(first, r, rec, email) {
 
   if (rec === 'Comps + Analyst') {
     lines.push(
+      (ref ? '[Partner referral ' + ref + ': add it to the Stripe customer as metadata affonso_referral before sending the invoice.]\n\n' : '') +
       "For Comps + Analyst ($1,499), I'll send a Stripe invoice. You get the three comps and calculator within 24 hours of paying, then an analyst reviews your last 12 months, a 60-minute recorded call within 5 business days, your top 3 fixes ranked by dollars a month and a 90-day plan.",
       '', '[Invoice link]');
   } else if (rec === 'One Comp') {
     lines.push(
       "I'd start with One Comp ($199): your closest match, its full P&L in dollars a month and % of net sales.",
-      '', 'Start here: ' + payLink('One Comp', email), '',
+      '', 'Start here: ' + payLink('One Comp', email, ref), '',
       'Pay by [time today] and your comp arrives by [same time tomorrow]. The 24 hours start at payment.', '',
       'If it\'s useful, the $199 counts toward Three Comps + Calculator within 14 days.');
   } else {
     lines.push(
       "I'd recommend Three Comps + Calculator ($399). You get all three P&Ls side by side, every line in dollars a month, and the calculator puts your own numbers next to theirs.",
-      '', 'Start here: ' + payLink('Three Comps + Calculator', email), '',
+      '', 'Start here: ' + payLink('Three Comps + Calculator', email, ref), '',
       'Pay by [time today] and your comps arrive by [same time tomorrow]. The 24 hours start at payment.', '',
-      'Want to start smaller? One Comp is $199 for your closest match, and the $199 counts toward Three Comps if you upgrade within 14 days: ' + payLink('One Comp', email));
+      'Want to start smaller? One Comp is $199 for your closest match, and the $199 counts toward Three Comps if you upgrade within 14 days: ' + payLink('One Comp', email, ref));
     if (big) lines.push('', 'If you\'d rather have an analyst go through your own books with you and rank what to fix first, that\'s Comps + Analyst ($1,499). Happy to send details.');
   }
   lines.push('',
@@ -247,7 +257,7 @@ function runFollowUps() {
       const offerMsg = thread.getMessages().find(m => !m.isDraft() && m.getDate().getTime() >= sentAt.getTime() - 60e3
         && /https:\/\/(buy|invoice)\.stripe\.com\//.test(m.getPlainBody())) || thread.getMessages().pop();
       const links = (offerMsg.getPlainBody().match(/https:\/\/(buy|invoice)\.stripe\.com\/[^\s)>\]]+/g) || []);
-      const body = followUp(next, first, String(row[c('Website')]), links, email);
+      const body = followUp(next, first, String(row[c('Website')]), links, email, referral(row[c('Referral')]));
       sendInThread(thread, offerMsg, email, body);
       set(['Follow-up 1', 'Follow-up 2', 'Follow-up 3'][next], now);
       if (next === 2) set('Outcome / objection', 'No reply after 3 follow-ups');
@@ -293,9 +303,9 @@ function stripePaid(email, after) {
   return { date: new Date(s.created * 1000), pkg: pkg, amount: (s.amount_total || 0) / 100 };
 }
 
-function followUp(n, first, website, links, email) {
+function followUp(n, first, website, links, email, ref) {
   const main = links[0] || '';
-  const one = links.find(l => l.indexOf(LINKS['One Comp']) === 0) || (LINKS['One Comp'] + '?prefilled_email=' + encodeURIComponent(email));
+  const one = links.find(l => l.indexOf(LINKS['One Comp']) === 0) || payLink('One Comp', email, ref);
   const ledWithOne = main.indexOf(LINKS['One Comp']) === 0;
   if (n === 0) return [
     'Hi ' + first + ',', '',
