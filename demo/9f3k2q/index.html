@@ -384,11 +384,10 @@ A:{title:'Pain management products, sold through social media ads',short:'Pain m
  why:'Nearly every order is won on paid social, and the product is bulky to ship. Ads take a third of net sales and shipping another sixth. Discounts and refunds run about 17% of gross sales, high for a product customers have to try at home before they can judge it. So A sells the most of the three and keeps less than B.',
  plat:{
   lesson:'Mostly its own website, with a smaller share on Amazon. No stores.',
-  opp:[['Amazon','12% of sales, about $9,560 a month. There is a working listing to grow from.'],
-   ['Stores and wholesale','Not used. Store orders come without ad spend, at a lower price per unit.']],
-  risk:[['Ads drive the sales','Ads take $33.40 of every $100 in net sales. If ad costs rise, profit falls dollar for dollar.'],
-   ['One platform carries most of the sales','88% of sales come through the website, so a site or payment problem stops most of the business.'],
-   ['Shipping is the second biggest cost','Shipping takes $18.00 of every $100 in net sales.']]}},
+  flags:[['Acquisition is ad-led','Advertising runs 33.4% of net sales ($26,600 a month). With running costs at only 3.9%, net profit moves almost one for one with ad efficiency: a 5-point rise in ad cost as a share of sales would cut net profit by about a third.'],
+   ['Discounts and refunds are high','16.8% of gross sales, or $16,030 a month. Each point of net sales recovered here is worth about $800 a month in profit, so return reasons and discount policy are worth a close look.'],
+   ['Fulfillment is the second largest cost','Shipping and fulfillment take 18.0% of net sales ($14,320 a month), roughly three times C’s rate. Freight terms and 3PL pricing are the main levers on gross margin.'],
+   ['Channel concentration','88% of sales run through the brand’s own site, with acquisition concentrated in paid media. That concentration is the main risk to model in a valuation.']]}},
 B:{title:'Health supplement, sold by subscription',short:'Subscription supplement',sales:'$60K to $70K',mo:66190,
  pl:{gross:104.38,disc:4.38,product:5.28,ship:15.64,ads:51.28,payroll:0.43,proc:5.43,platform:0.0,software:1.10,rent:0.0,prof:0.0,other:0.0,addbacks:0.0},
  ch:[['Own website (subscriptions)',100]],
@@ -396,10 +395,10 @@ B:{title:'Health supplement, sold by subscription',short:'Subscription supplemen
  why:'The product costs about 5 cents of every sales dollar to make, so nearly all the money goes to finding customers. Ads take about half of net sales, the highest of the three. Subscriptions bring each customer back every month without paying for the sale again, which is why B sells less than A and keeps more.',
  plat:{
   lesson:'All sales on its own website, by subscription. No marketplaces or stores.',
-  opp:[['Amazon','Not used. Subscriptions can run there with repeat delivery, though Amazon keeps a 15% referral fee on most supplement sales over $10, before fulfillment fees.'],
-   ['Stores and wholesale','Not used. Store sales would lower the share of sales that depends on ads.']],
-  risk:[['Ads drive the sales','Ads take $51.30 of every $100 in net sales, the most of the three. If ad costs rise, new subscribers slow right away.'],
-   ['One platform carries the sales','All sales come through the website, so a site or payment problem touches every customer at once.']]}},
+  flags:[['Margin depends on ad efficiency','Advertising is 51.3% of net sales ($33,940 a month), the highest of the three. A 10% rise in ad costs would take about $3,390 a month, roughly a quarter of net profit. Cohort retention data is the key diligence item.'],
+   ['Fulfillment costs three times the product','Shipping and fulfillment run 15.6% of net sales against 5.3% for product cost. Fulfillment rates, not sourcing, are the bigger margin lever.'],
+   ['Payment fees run above standard','Merchant fees are 5.4% of net sales, well above a standard card rate of about 3%. Worth checking for subscription app fees, failed-payment retries or chargebacks inside that line.'],
+   ['Overhead is close to zero','Running costs are 1.5% of net sales, with $280 a month of payroll and no owner’s pay. A buyer who needs a media buyer or operator has to fund that out of the $13,790.']]}},
 C:{title:'Nutrition products, sold mostly to health stores',short:'Nutrition products',sales:'$15K to $20K',mo:16630,
  pl:{gross:100.0,disc:0.0,product:17.82,ship:5.81,ads:8.51,payroll:3.70,proc:1.91,platform:0.0,software:6.09,rent:0.0,prof:1.67,other:9.39,addbacks:4.56},
  ch:[['Stores (wholesale)',79],['Own website',21]],
@@ -407,10 +406,10 @@ C:{title:'Nutrition products, sold mostly to health stores',short:'Nutrition pro
  why:'Most sales go to stores in bulk orders, so the sale is won without an ad. Advertising is about 8% of net sales, the lowest of the three, and payroll is about 3%. It keeps the most of each dollar but sells the least.',
  plat:{
   lesson:'Stores bring most of the sales instead of ads. Marketplaces are not used.',
-  opp:[['Amazon and other marketplaces','Not used.'],
-   ['The website','21% of sales, about $3,490 a month, with ads at $8.50 of every $100 in net sales, the lowest of the three. There is room to spend more on it.']],
-  risk:[['Stores carry most of the sales','79% of sales come from stores. Check how much of that comes from the largest accounts.'],
-   ['Stores buy on credit','Wholesale orders are usually paid on terms. Check payment terms and who owes what at the sale.']]}}
+  flags:[['Wholesale concentration','79% of sales are wholesale. Diligence should cover the share held by the largest accounts, their payment terms and receivables at close.'],
+   ['Margin is driven by low ad spend','Net margin is 45.1%, about double the other two, mostly because advertising is only 8.5% of net sales. It holds only as long as wholesale pricing and reorders hold.'],
+   ['Overhead lines need detail','Software ($1,010) and other operating expenses ($1,560) take 15.5% of net sales together, high for a business this size. Ask for a line-item breakdown of both.'],
+   ['Product cost includes a stock adjustment','At 17.8% of net sales, product cost depends on the closing inventory count. Verify inventory against a physical count, since an overstated count raises profit dollar for dollar.']]}}
 };
 var K=['A','B','C'];
 // cogs = product + shipping. Contribution margin = what's left after the costs that come with every order
@@ -475,8 +474,7 @@ function shares(k){var q=C[k],P=q.plat;
  return '<div class="panel gap"><div class="ptop"><h2 class="s">Sales by platform</h2><span>Share of net sales, dollars a month</span></div><div class="sbar big">'+
  q.ch.map(function(r,i){return '<i style="width:'+r[1]+'%;opacity:'+(i?0.4:1)+'"></i>';}).join('')+'</div>'+
  q.ch.map(function(r,i){return '<div class="legend-row"><span><i style="background:#011543;opacity:'+(i?0.4:1)+'"></i>'+r[0]+'</span><span class="n"><b>'+r[1]+'%</b> · '+usdc(q.mo*r[1]/100)+' a month</span></div>';}).join('')+'</div>'+
- '<div class="g2e grid gap"><div class="callout fa"><div class="lb">Platform opportunities</div>'+P.opp.map(function(o){return '<div class="grow"><b>'+o[0]+'.</b> '+o[1]+'</div>';}).join('')+'</div>'+
- '<div class="callout fl"><div class="lb">Platform risks</div>'+P.risk.map(function(o){return '<div class="grow"><b>'+o[0]+'.</b> '+o[1]+'</div>';}).join('')+'</div></div>';}
+ '<div class="panel gap"><div class="ptop"><h2 class="s">What stands out in the P&amp;L</h2><span>Trailing 12 months</span></div>'+P.flags.map(function(o){return '<div class="ins"><b>'+o[0]+'</b><p>'+o[1]+'</p></div>';}).join('')+'</div>';}
 function platCompare(){
  var plats=[];K.forEach(function(k){C[k].ch.forEach(function(r){var n=r[0].replace(' (subscriptions)','');if(plats.indexOf(n)<0)plats.push(n);});});
  var share=function(k,n){var v=0;C[k].ch.forEach(function(r){if(r[0].replace(' (subscriptions)','')===n)v=r[1];});return v;};
@@ -486,7 +484,7 @@ function platCompare(){
  plats.map(function(n){return '<tr><td>'+n+'</td>'+K.map(function(k){var v=share(k,n);return v?'<td>'+usdc(C[k].mo*v/100)+'<span class="sm">'+v+'%</span></td>':'<td class="na">Not used</td>';}).join('')+'</tr>';}).join('')+
  '</tbody></table></div><div class="lb" style="margin:16px 0 4px">What each mix tells you</div>'+
  K.map(function(k){return '<div class="mrow"><b>'+k+'</b><span>'+C[k].plat.lesson+'</span></div>';}).join('')+
- '<p class="note">Thinking about adding a platform? A sells on its website and Amazon, B only on its website, and C mostly through stores. Open each business for its platform opportunities and risks.</p></div>';}
+ '<p class="note">Thinking about adding a platform? A sells on its website and Amazon, B only on its website, and C mostly through stores. Open each business for what stands out in its P&amp;L.</p></div>';}
 function rng(f,u){var v=K.map(function(k){return f(C[k]);}),a=Math.min.apply(null,v),b=Math.max.apply(null,v);return u?usdc(a)+' to '+usdc(b):pc(a)+' to '+pc(b);}
 function sameProfit(){
  return '<div class="panel gap"><div class="ptop"><h2 class="s">Same profit, very different sales</h2></div><div class="edu">'+
