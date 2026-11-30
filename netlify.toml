@@ -44,6 +44,16 @@
   to = "/demo.html"
   status = 301
 
+# "/demo" (no .html) served a copy of the public demo page, and the private-demo
+# noindex header below (for /demo/*) also caught it, so Google flagged it as
+# "Excluded by noindex". Send it to the one real demo page instead. Exact path
+# only: the private /demo/<code>/ links are unaffected.
+[[redirects]]
+  from = "/demo"
+  to = "/demo.html"
+  status = 301
+  force = true
+
 # Renamed article (Nov 28 2026).
 [[redirects]]
   from = "/insights/amazon-fba-pl-benchmarks/*"
