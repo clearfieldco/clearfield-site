@@ -399,7 +399,7 @@ B:{title:'Health supplement, sold by subscription',short:'Subscription supplemen
   flags:[['Margin depends on ad efficiency','Advertising is 51.3% of net sales ($407,300 over the 12 months), the highest of the three. A 10% rise in ad costs would take about $40,700 a year, roughly a quarter of net profit. Cohort retention data is the key diligence item.'],
    ['Fulfillment costs three times the product','Shipping and fulfillment run 15.6% of net sales against 5.3% for product cost. Fulfillment rates, not sourcing, are the bigger margin lever.'],
    ['Payment fees run above standard','Merchant fees are 5.4% of net sales, well above a standard card rate of about 3%. Worth checking for subscription app fees, failed-payment retries or chargebacks inside that line.'],
-   ['Overhead is close to zero','Running costs are 1.5% of net sales, with $3,400 of payroll over the 12 months and no owner’s pay. A buyer who needs a media buyer or operator has to fund that out of the $165,500 net profit.']]}},
+   ['Overhead is close to zero','Running costs are 1.5% of net sales, with $3,400 of payroll over the 12 months. A buyer who needs a media buyer or operator has to fund that out of the $165,500 net profit.']]}},
 C:{title:'Nutrition products, sold mostly to health stores',short:'Nutrition products',sales:'$15K to $20K',mo:16630,
  pl:{gross:100.0,disc:0.0,product:17.82,ship:5.81,ads:8.51,payroll:3.70,proc:1.91,platform:0.0,software:6.09,rent:0.0,prof:1.67,other:9.39,addbacks:4.56},
  ch:[['Stores (wholesale)',79],['Own website',21]],
@@ -430,7 +430,6 @@ function ttm(mo,v){return usdT(mo*12*v/100);}
 function cellT(mo,v){return ttm(mo,v)+'<span class="sm">'+pc(v)+' · '+usdc(mo*v/100)+'/mo</span>';}
 var $=function(q){return document.querySelector(q);};
 var BOOKS='Each comp covers its last 12 months of books. Monthly avg is the full-year total divided by 12.';
-var OWNER='Net profit is after every cost, including any pay the owner already takes through the books. Owner’s pay + profit adds that pay back, so it shows everything the business puts in the owner’s pocket each month without counting it twice.';
 
 // The same P&L lines, in the same order, for every business and for you.
 // [label, row type, key into a calc-like object]
@@ -455,9 +454,7 @@ var PL=[
  ['Accounting and legal','ind','prof'],
  ['Other operating expenses','ind','other'],
  ['Total running costs','sub','run'],
- ['Net profit','sub key','net'],
- ['Owner’s pay','ind','owner'],
- ['Owner’s pay + profit','sub','home']
+ ['Net profit','sub key','net']
 ];
 // One comp as the same flat set of lines the calculator uses (% of net sales).
 function lines(q){var p=q.pl,x=q.x;return {gross:p.gross,disc:-p.disc,ns:100,product:p.product,ship:p.ship,cogs:x.cogs,gp:x.gp,ads:p.ads,fees:p.proc+p.platform,cm:x.cm,
@@ -496,7 +493,7 @@ function sameProfit(){
  '<p>All three keep '+rng(function(q){return q.mo*q.x.net/100;},1)+' a month. To get there, they sell anywhere from '+rng(function(q){return q.mo;},1)+'.</p>'+
  '<p>A wins each order with ads, B sells subscriptions, and C sells mostly to stores. Each spends its money in different places, so sales can be far apart while profit lands close. That’s why we match you on profit, not sales.</p></div></div>';}
 function matchLine(k){return '<div class="match"><span class="mlb">Matched to you</span><span>'+C[k].match+'</span></div>';}
-function plNotes(){return '<p class="note">'+BOOKS+'</p><p class="note">'+OWNER+'</p>';}
+function plNotes(){return '<p class="note">'+BOOKS+'</p>';}
 
 var comp='A',view='pl';
 var VIEWNAME={pl:'Profit and loss',compare:'Side by side',you:'Calculator'};
@@ -515,11 +512,10 @@ var F=[
  ['software','Software and apps','Running costs'],
  ['rent','Rent','Running costs'],
  ['prof','Accounting and legal','Running costs'],
- ['other','Other operating expenses','Running costs'],
- ['owner','Owner’s pay','Owner']
+ ['other','Other operating expenses','Running costs']
 ];
-var COLS=[['Income','Cost of goods sold'],['Selling costs'],['Running costs'],['Owner']];
-var EX={sales:32000,disc:1500,product:7000,ship:2400,ads:8000,fees:1000,payroll:2000,software:600,rent:0,prof:400,other:1600,owner:2000};
+var COLS=[['Income'],['Cost of goods sold'],['Selling costs'],['Running costs']];
+var EX={sales:32000,disc:1500,product:7000,ship:2400,ads:8000,fees:1000,payroll:2000,software:600,rent:0,prof:400,other:1600};
 var COST=['product','ship','ads','fees','payroll','software','rent','prof','other'];
 var LOWER={product:1,ship:1,ads:1,fees:1,software:1,prof:1,other:1};
 var SLIDE=['product','ship','ads','fees','payroll','software','other'];
@@ -531,9 +527,9 @@ function lbl(k){for(var i=0;i<PL.length;i++)if(PL[i][2]===k)return PL[i][0];retu
 function typ(k){return med(K.map(function(q){return C[q].L[k];}));}
 function inc(){return Math.max(0,Y.sales-Y.disc);}
 // Your lines as % of net sales. o = what-if overrides.
-function mine(o){var I=inc(),y={};COST.concat(['owner']).forEach(function(k){y[k]=(o&&o[k]!=null)?o[k]:(I?Y[k]/I*100:0);});
+function mine(o){var I=inc(),y={};COST.forEach(function(k){y[k]=(o&&o[k]!=null)?o[k]:(I?Y[k]/I*100:0);});
  var d=I?Y.disc/I*100:0;y.disc=-d;y.gross=100+d;y.ns=100;y.cogs=y.product+y.ship;y.gp=100-y.cogs;y.cm=y.gp-y.ads-y.fees;
- y.run=y.payroll+y.software+y.rent+y.prof+y.other;y.net=y.cm-y.run;y.home=y.net+y.owner;return y;}
+ y.run=y.payroll+y.software+y.rent+y.prof+y.other;y.net=y.cm-y.run;return y;}
 function save(){try{localStorage.setItem('cf-demo-you2',JSON.stringify(Y));}catch(e){}}
 function vsMed(d){var a=Math.abs(d);return a<1?'Same':usd(a)+(d>0?' more':' less');}
 
@@ -541,7 +537,6 @@ function youView(){
  var form='<div class="panel"><div class="ptop"><h2 class="s">Your P&amp;L</h2><span>A typical month. Stays in your browser; we never see it. <button class="lnk" id="y-clear" type="button">Clear</button> · <button class="lnk" id="y-ex" type="button">Use example</button></span></div><div class="ygrid">'+
  COLS.map(function(col){return '<div class="ycol">'+col.map(function(g){return '<div class="ygrp"><div class="lb">'+g+'</div>'+F.filter(function(f){return f[2]===g;}).map(function(f){
   return '<label class="yf">'+f[1]+'<span class="wrap"><span>$</span><input inputmode="decimal" data-k="'+f[0]+'" value="'+(Y[f[0]]?Math.round(Y[f[0]]).toLocaleString('en-US'):'')+'" placeholder="0" aria-label="'+f[1]+' in dollars"></span></label>';}).join('')+
-  (g==='Owner'?'<p class="yhint">The part of your costs above that’s paid to you, like your salary in payroll. It’s already counted in your costs, so it isn’t taken out twice.</p>':'')+
   '</div>';}).join('')+'</div>';}).join('')+
  '</div></div><div id="y-glance"></div><div id="y-table"></div><div id="y-whatif"></div>';
  return form;
@@ -642,11 +637,11 @@ function R(){
   PL.map(function(r,i){
    if(r[1]==='hd')return i===0?'<tr><td class="hdrow">'+r[0]+'</td><td class="hdrow hcol">Full year</td><td class="hdrow hcol">Monthly avg</td></tr>':'<tr><td colspan="3" class="hdrow">'+r[0]+'</td></tr>';
    return '<tr class="'+r[1]+'"><td>'+r[0]+'</td><td>'+ttm(c.mo,L[r[2]])+'<span class="sm">'+pc(L[r[2]])+'</span></td><td>'+usdc(c.mo*L[r[2]]/100)+'</td></tr>';}).join('')+
-  '</tbody></table></div><p class="note">Full year in dollars, with % of net sales, next to the monthly average. '+BOOKS+'</p><p class="note">'+OWNER+'</p></div>';
+  '</tbody></table></div><p class="note">Full year in dollars, with % of net sales, next to the monthly average. '+BOOKS+'</p></div>';
  }
  if(view==='compare'){
   $('#title').textContent='The three businesses, side by side';$('#subtitle').textContent='Last 12 months of books for each, full year and monthly average';
-  var lines=[['Net sales','ns',1],['Product cost and shipping','cogs'],['Gross profit','gp',1],['Advertising and fees','sell'],['Contribution margin','cm',1],['Payroll and contractors','payroll'],['Other operating expenses','oth'],['Net profit','net',1],['Owner’s pay + profit','home',1]];
+  var lines=[['Net sales','ns',1],['Product cost and shipping','cogs'],['Gross profit','gp',1],['Advertising and fees','sell'],['Contribution margin','cm',1],['Payroll and contractors','payroll'],['Other operating expenses','oth'],['Net profit','net',1]];
   var gv=function(q,k){return k==='sell'?q.x.sell:k==='oth'?q.x.run-q.pl.payroll:q.L[k];};
   html='<div class="panel">'+K.map(function(k){return '<div class="mrow"><b>'+k+'</b><span>'+C[k].match+'</span></div>';}).join('')+'</div>'+platCompare()+
   '<div class="panel gap"><div class="ptop"><h2 class="s">Profit and loss</h2><span>Full year, with % of net sales and monthly avg</span></div><div class="scroll"><table class="t n"><thead><tr><th></th>'+K.map(function(k){return '<th>'+k+'<span class="thsub">'+C[k].short+'</span></th>';}).join('')+'</tr></thead><tbody>'+
