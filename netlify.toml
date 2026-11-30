@@ -134,3 +134,8 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/brand/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
