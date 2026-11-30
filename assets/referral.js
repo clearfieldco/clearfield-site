@@ -3,14 +3,15 @@
 //   1. Loads Affonso's pixel. When someone arrives on a partner link (?via=...),
 //      the pixel sets the affonso_referral cookie for 120 days and exposes the
 //      ID as window.affonso_referral.
-//   2. Copies that ID into a hidden "affonso_referral" field on our forms, so a
-//      comps request carries it to the comps request handler, which adds it to
-//      the Stripe payment links in the offer email (client_reference_id).
-//   3. Adds it to any buy.stripe.com link on the page, in case one is ever
-//      linked directly.
-// Affonso reads client_reference_id on the completed Stripe checkout and
-// credits the partner. Set PROGRAM to the public program ID from Affonso
-// (Settings > Tracking). Empty means tracking is off.
+//   2. On the thanks page after a comps request, records the buyer as a lead
+//      for that partner (Affonso.signup with their email). The payment link
+//      we email them is prefilled with the same email, so Affonso matches the
+//      Stripe sale to the partner even though the reply is sent by hand.
+//   3. Copies the ID into a hidden "affonso_referral" field on the comps
+//      request form, so it shows in the Netlify form notification email.
+//   4. Adds it to any buy.stripe.com link on the page as client_reference_id,
+//      in case one is ever linked directly.
+// Set PROGRAM to the public program ID from Affonso. A placeholder means off.
 (function(){
   var PROGRAM='__AFFONSO_PROGRAM_ID__', DAYS='120';
   if(!PROGRAM||PROGRAM.indexOf('__')===0)return;
@@ -29,7 +30,7 @@
   }
   function apply(){
     var r=ref();if(!r)return;
-    var forms=document.querySelectorAll('form[data-netlify]');
+    var forms=document.querySelectorAll('form[name="comps-request"]');
     for(var i=0;i<forms.length;i++){
       var f=forms[i],inp=f.querySelector('input[name="affonso_referral"]');
       if(!inp){inp=document.createElement('input');inp.type='hidden';inp.name='affonso_referral';f.appendChild(inp);}
@@ -41,9 +42,20 @@
       a.href+=(a.href.indexOf('?')===-1?'?':'&')+'client_reference_id='+encodeURIComponent(r);
     }
   }
-  window.addEventListener('affonso_referral_ready',apply);
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
-  setTimeout(apply,800);setTimeout(apply,1500);setTimeout(apply,2500);
+  // Thanks page: the request form saved name and email in sessionStorage.
+  var sent=false;
+  function lead(){
+    if(sent||location.pathname!=='/thanks.html'||!ref()||!window.Affonso||!window.Affonso.signup)return;
+    var who={};try{who=JSON.parse(sessionStorage.getItem('cf-request')||'{}');}catch(e){}
+    if(!who.email||sessionStorage.getItem('cf-lead')===who.email)return;
+    sent=true;
+    try{window.Affonso.signup({email:who.email,name:who.name||undefined});sessionStorage.setItem('cf-lead',who.email);}catch(e){}
+  }
+  function run(){apply();lead();}
+
+  window.addEventListener('affonso_referral_ready',run);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+  setTimeout(run,800);setTimeout(run,1500);setTimeout(run,2500);
   // Last chance: fill the field as the form is sent.
   document.addEventListener('submit',apply,true);
 })();

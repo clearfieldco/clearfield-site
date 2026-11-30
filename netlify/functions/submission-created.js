@@ -76,7 +76,7 @@ async function sendEmail1(email, firstName) {
 }
 
 // Fields the comps request handler uses. Anything else in the submission is ignored.
-const REQUEST_FIELDS = ['name', 'email', 'website', 'monthly_revenue', 'monthly_profit', 'category', 'niche', 'sales_channel', 'package', 'want_to_know', 'affonso_referral'];
+const REQUEST_FIELDS = ['name', 'email', 'website', 'monthly_revenue', 'monthly_profit', 'category', 'niche', 'sales_channel', 'package', 'want_to_know'];
 
 async function forwardCompsRequest(formName, data, createdAt) {
   const url = process.env.COMPS_REQUEST_URL;
