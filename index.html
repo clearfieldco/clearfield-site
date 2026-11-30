@@ -296,6 +296,7 @@ section[id]{scroll-margin-top:0}button:focus-visible,a:focus-visible,input:focus
 @media (max-width:760px){.pc{padding:30px 22px 24px}.pprice span{font-size:42px;line-height:46px}}
 </style>
 <script src="/assets/analytics.js" async></script>
+<script src="/assets/referral.js" async></script>
 </head>
 <body>
 
@@ -596,7 +597,7 @@ section[id]{scroll-margin-top:0}button:focus-visible,a:focus-visible,input:focus
 <p style="margin: 0; font-size: 17px; line-height: 28px">That's enough to open your case. Your analyst takes it from there. We'll confirm we have comps that match before you pay, and every package is backed by our <a href="/terms.html#match-guarantee" style="color: inherit">match guarantee</a>.</p>
 </div>
 <form name="comps-request" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-website" style="flex: 1.4 1 480px; min-width: 0; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end">
-<input type="hidden" name="form-name" value="comps-request"><p hidden><label>Leave blank <input name="company-website"></label></p>
+<input type="hidden" name="form-name" value="comps-request"><input type="hidden" name="affonso_referral"><p hidden><label>Leave blank <input name="company-website"></label></p>
 <div class="fld"><label for="f-name">Name</label><input id="f-name" name="name" required type="text" autocomplete="name"></div>
 <div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" required type="email" autocomplete="email"></div>
 <div class="fld"><label for="f-site">Website</label><input id="f-site" name="website" required type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com"></div>

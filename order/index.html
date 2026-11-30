@@ -27,6 +27,7 @@ h1{font-family:'Libre Caslon Text',Georgia,serif;font-weight:600;letter-spacing:
 .fine a,.top a{color:#FFFFFF}
 </style>
 <script src="/assets/analytics.js" async></script>
+<script src="/assets/referral.js" async></script>
 </head>
 <body><main>
 <a href="/" class="top" style="align-self:flex-start"><picture style="display:block"><source srcset="/assets/clearfield-wordmark.webp" type="image/webp"><img width="777" height="104" decoding="async" src="/assets/clearfield-wordmark.png" alt="Clearfield &amp; Co." style="width:220px;height:auto;display:block"></picture></a>
@@ -66,7 +67,7 @@ h1{font-family:'Libre Caslon Text',Georgia,serif;font-weight:600;letter-spacing:
 <script>
 // Unlisted page linked from our reply emails: /order?email=buyer@example.com
 // The email is prefilled on Stripe checkout, so the sale matches the request
-// (and, once affiliate tracking is on, the partner who referred them).
+// (and the partner who referred them, if any). referral.js adds the partner ID too.
 (function(){
   var email='';
   try{email=(new URLSearchParams(location.search).get('email')||'').trim();}catch(e){}
