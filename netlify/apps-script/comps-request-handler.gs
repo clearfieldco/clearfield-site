@@ -153,7 +153,7 @@ function confirmation(first, r, rec, email) {
 
   if (rec === 'Comps + Analyst') {
     lines.push(
-      "For Comps + Analyst ($1,499), I'll send a Stripe invoice. You get the three comps and calculator within 24 hours of paying, then an analyst reviews your last 12 months, a 60-minute recorded call within 5 business days, your top 3 fixes ranked by dollars a month and a 90-day plan.",
+      "For Comps + Analyst ($1,499), I'll send a Stripe invoice. You get the three comps and calculator within 24 hours of paying, then an analyst reviews your last 12 months, a 60-minute recorded call within 5 business days of getting your P&L, your top 3 fixes in writing with what each is worth a month, and a 90-day plan.",
       '', '[Invoice link]');
   } else if (rec === 'One Comp') {
     lines.push(
