@@ -170,15 +170,25 @@ function confirmation(first, r, rec, email) {
     if (big) lines.push('', 'If you\'d rather have an analyst go through your own books with you and rank what to fix first, that\'s Comps + Analyst ($1,499). Happy to send details.');
   }
   lines.push('',
-    "Every package has our match guarantee: if a comp isn't in the niche and model you gave us, or is smaller than your business, tell us within 7 days and we'll replace it, or refund you if there's no closer match.",
+    "Every package has our match guarantee: if a comp doesn't match the business model and sales channels you gave us, or is smaller than your business, tell us within 7 days and we'll replace it, or refund you if there's no closer match.",
     '', 'Any questions, just reply.', '', SIGNATURE);
   return lines.join('\n');
+}
+
+function channelPhrase(c) {
+  const k = c.split(':')[0].trim().toLowerCase();
+  if (k === 'd2c') return 'selling mostly on your own website';
+  if (k === 'amazon') return 'selling mostly on Amazon';
+  if (k === 'marketplaces') return 'selling mostly on marketplaces';
+  if (k === 'wholesale') return 'selling mostly to stores and distributors';
+  if (k === 'blended') return 'selling across several channels';
+  return 'selling mostly on ' + c.replace(/ \(.*\)$/, '').replace(/^My own/, 'your own');
 }
 
 function describe(r) {
   const bits = [];
   if (r.niche) bits.push(r.niche.toLowerCase());
-  if (r.channel) bits.push('selling mostly on ' + r.channel.replace(/ \(.*\)$/, '').replace(/^My own/, 'your own'));
+  if (r.channel) bits.push(channelPhrase(r.channel));
   if (r.revenue) bits.push('at ' + r.revenue.replace(/^Under/, 'under').replace(/^Over/, 'over') + ' a month');
   return bits.length ? bits.join(', ') : 'your business';
 }
@@ -305,7 +315,7 @@ function followUp(n, first, website, links, email) {
     const lines = ['Hi ' + first + ',', '',
       'The question we hear most: "How do I know these are real?"', '',
       'Every comp is the real P&L of a real business, from licensed data and private partners who share with permission. Nothing is modeled or averaged. We can\'t show names, because our agreements require that, but you get every line of their books, from gross sales down to net profit.', '',
-      "Each comp is in your niche and model, at your level or a step ahead. If one isn't, tell us within 7 days of delivery and we'll replace it, or refund you if there's no closer match.", ''];
+      "Each comp matches your business model and sales channels, at your level or a step ahead. If one isn't, tell us within 7 days of delivery and we'll replace it, or refund you if there's no closer match.", ''];
     if (ledWithOne || !main || main.indexOf('invoice.stripe.com') !== -1) lines.push('Your link: ' + (main || one));
     else lines.push("If $399 feels like a lot before you've seen one, start with your single closest match for $199. If it's useful, the $199 counts toward the other two within 14 days: " + one);
     lines.push('', SIGNER);
