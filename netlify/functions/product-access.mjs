@@ -43,7 +43,7 @@ async function seedDemo(code) {
 const baseHeaders = {
   "Cache-Control": "private, no-store, max-age=0",
   "X-Robots-Tag": "noindex, nofollow, noarchive",
-  "Referrer-Policy": "no-referrer",
+  "Referrer-Policy": "same-origin",
   "X-Frame-Options": "DENY",
   "Content-Type": "text/html; charset=utf-8",
 };
@@ -63,7 +63,7 @@ const ERRORS = {
   server: "Something went wrong on our side. Please try again in a moment.",
 };
 
-function gatePage({ action, termsHtml, termsVersion, kind, name = "", email = "", error = "" }) {
+function gatePage({ action, termsHtml, termsVersion, kind, name = "", email = "", error = "", agreed = false }) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Product Access Terms | Clearfield &amp; Co.</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#011543">
 <link rel="icon" href="/favicon.ico"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,7 +104,7 @@ ${error ? `<p class="err" role="alert">${esc(error)}</p>` : ""}
 <label class="f" for="n">Full legal name</label><input type="text" id="n" name="name" autocomplete="name" required maxlength="200" placeholder="Enter your full name" value="${esc(name)}">
 <label class="f" for="e">Email address</label><input type="email" id="e" name="email" autocomplete="email" required maxlength="254" placeholder="Enter your email address" value="${esc(email)}">
 <p class="help">${kind === "paid" ? "Use the email you used for your purchase." : "Use the email associated with your purchase, if applicable."}</p>
-<label class="agree"><input type="checkbox" id="a" name="agree" value="yes"><span>I have read and agree to the Clearfield &amp; Co. Product Access Terms and acknowledge that my acceptance constitutes a legally binding electronic signature.</span></label>
+<label class="agree"><input type="checkbox" id="a" name="agree" value="yes"${agreed ? " checked" : ""}><span>I have read and agree to the Clearfield &amp; Co. Product Access Terms and acknowledge that my acceptance constitutes a legally binding electronic signature.</span></label>
 <button type="submit" id="b">Agree &amp; Continue &rarr;</button>
 </form>
 <p class="foot">&#128274; Secure and confidential access</p>
@@ -178,10 +178,16 @@ export default async (req, context) => {
     const name = String(form?.get("name") || "").slice(0, 200);
     const email = String(form?.get("email") || "").slice(0, 254);
     const render = (err, status = 400) =>
-      new Response(gatePage({ action: base, termsHtml: view.terms_html, termsVersion: view.terms_version, kind: view.kind, name, email, error: ERRORS[err] || ERRORS.server }), { status, headers: baseHeaders });
+      new Response(gatePage({ action: base, termsHtml: view.terms_html, termsVersion: view.terms_version, kind: view.kind, name, email, agreed: form?.get("agree") === "yes", error: ERRORS[err] || ERRORS.server }), { status, headers: baseHeaders });
     if (view.unlocked) return Response.redirect(new URL(base, url), 303);
+    // Cross-site form posts are refused. Same-site posts can arrive with Origin "null"
+    // (privacy settings), so trust Sec-Fetch-Site first, then compare the host.
+    const site = req.headers.get("sec-fetch-site");
     const origin = req.headers.get("origin");
-    if (origin && origin !== url.origin) return render("origin", 403);
+    let originHost = null;
+    try { originHost = origin && origin !== "null" ? new URL(origin).host : null; } catch {}
+    const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || url.host;
+    if (site === "cross-site" || (site !== "same-origin" && originHost && originHost !== host && originHost !== url.host)) return render("origin", 403);
     if (form?.get("agree") !== "yes") return render("agree");
     let res;
     try {
