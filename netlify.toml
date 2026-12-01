@@ -4,6 +4,12 @@
 [functions]
   directory = "netlify/functions"
 
+# Product Access Terms gate (/demo/<code>/ and /p/<code>/). Demo pages in
+# netlify/gate-seed/ are loaded into Supabase on first visit; that folder is never
+# served (see the /netlify/* rule below) and is emptied once each page is loaded.
+[functions."product-access"]
+  included_files = ["netlify/gate-seed/**"]
+
 # Primary domain is clearfieldcomps.com. Send the old domain (and www of both)
 # there, keeping the path, so old links and search results still land.
 [[redirects]]
