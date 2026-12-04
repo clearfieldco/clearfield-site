@@ -33,7 +33,10 @@ Every package has a match guarantee: if a comp does not match the business model
 - **Real:** every comp is an actual business with actual books. Nothing is modeled or averaged.
 - **Current:** Every comp sold in the last 12 to 18 months, and its P&L covers its last 12 months.
 - **Matched:** same business model and sales channels, at the customer's level or a step ahead in what they keep each month (net profit).
-- **Anonymous:** no names, locations or dates. Sourced from licensed data and partners who share with permission.
+- **Anonymous:** no names, locations or dates.
+- **Sourced:** most comps come through Clearfield's broker partnerships. The rest come from Clearfield's own sources: owners, including its analysts' and clients' businesses, who are paid to share their P&L and agree to it. An analyst reads every line.
+
+Why Clearfield exists: big companies learn what's normal through their networks and in-person meetings. Solo owners and small teams don't, and online P&L screenshots and Shopify or Amazon dashboards are easy to fake. Clearfield gives them real books instead.
 
 These numbers are not public, which is why the service exists.
 
