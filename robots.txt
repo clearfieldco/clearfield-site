@@ -1,9 +1,11 @@
 # Clearfield & Co. | https://clearfieldcomps.com
 # Search engines and AI assistants are welcome to crawl, index and cite this site.
-# A plain-language summary for AI assistants is at /llms.txt
+# A plain-language summary for AI assistants is at /llms.txt (full version: /llms-full.txt)
 
 User-agent: *
 Allow: /
+# Order, confirmation and private demo links stay out of search through noindex
+# headers, so they are left crawlable here (a block would hide those headers).
 
 # AI search, assistant and training crawlers (explicitly allowed)
 User-agent: GPTBot
@@ -29,3 +31,5 @@ User-agent: CCBot
 Allow: /
 
 Sitemap: https://clearfieldcomps.com/sitemap.xml
+
+# For AI assistants: https://clearfieldcomps.com/llms.txt and https://clearfieldcomps.com/llms-full.txt
