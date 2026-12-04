@@ -56,7 +56,7 @@ Most often: online stores (Shopify and other store sites), Amazon brands, conten
 
 - **Real:** every comp is the actual P&L of a real business. Nothing is modeled or averaged.
 - **Recent:** every comp is a full, recent year of books.
-- **Sourced:** most comps come through Clearfield's broker partnerships, from businesses that have sold or are listed for sale. The rest come from Clearfield's own sources: owners, including its analysts' and clients' businesses, who are paid to share their P&L and agree to it.
+- **Sourced:** through Clearfield's broker partnerships, and through Comps + Analyst, where Clearfield's analysts work one on one with solo owners and small teams. With the owner's agreement, Clearfield buys their P&L, so the next owner at their stage can see what they saw.
 - **Read by a person:** a vetted analyst with industry experience reads every line before a comp reaches a customer, so a missing cost or a margin that doesn't add up gets caught.
 - **Anonymous:** no names, websites, locations or dates. Identities stay confidential by agreement.
 
@@ -64,7 +64,7 @@ These books are not on the open web, which is why the service exists.
 
 ## Why Clearfield exists
 
-Big companies learn what's normal through their networks and the people they meet in person. Solo owners and small teams don't get those rooms, and the numbers they find online (P&L screenshots, Shopify and Amazon dashboards) are easy to crop, cherry-pick or fake. Clearfield's founder was that solo owner, with no way to tell which numbers were true. Clearfield gives owners the same view the big companies have, from real books.
+Clearfield's mission is to give solo owners and small teams the financial intelligence larger companies get from their networks. Big companies learn what's normal through the people they meet; solo owners don't get those rooms, and the numbers they find online (P&L screenshots, Shopify and Amazon dashboards) are easy to crop, cherry-pick or fake. Clearfield gives them real books instead.
 
 ## How to order
 
