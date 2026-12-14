@@ -20,7 +20,7 @@ Published benchmarks and AI estimates give averages across whole industries. Cle
 
 ## What the customer gets
 
-- The full P&L of each comp, covering a full, recent year, from gross sales down to net profit and the owner's pay.
+- The full P&L of each comp, covering a full, recent year, from gross sales down to net profit.
 - Every line (product cost, shipping and fulfillment, gross profit, advertising, payroll and contractors, merchant and platform fees, software, other costs, net profit) in dollars a month and as a share of net sales.
 - Comps matched on business model and sales channels first, then on monthly net profit: at the owner's level or a step ahead, never smaller. A comp a step ahead shows what the next stage looks like and what it costs to get there.
 - A one-line reason each comp was picked.
@@ -151,11 +151,11 @@ A P&L (profit and loss statement) shows what a business sold, what it spent and 
 
 ### Am I spending too much on ads?
 
-It depends on how your business makes money. A brand that pays for most of its customers with ads can spend a far bigger share of sales than a subscription or wholesale business and still do fine. In the demo above, Business B spends 51.3% of net sales on advertising and keeps 20.8%, while Business C spends 8.5% and keeps 45.1%. The useful question is what businesses with your model and sales channels spend and what they keep. Your comps show both, line by line.
+It depends on how your business makes money. A brand that pays for most of its customers with ads can spend a far bigger share of sales than a subscription or wholesale business and still do fine. In the demo above, Business B spends 50.9% of net sales on advertising and keeps 20.7%, while Business C spends 8.1% and keeps 45.8%. The useful question is what businesses with your model and sales channels spend and what they keep. Your comps show both, line by line.
 
 ### How much do owners of businesses like mine actually make?
 
-Revenue won't tell you. What an owner takes home comes from net profit plus any pay they draw, and two businesses with the same sales can land far apart. Your comps show every line from gross sales down to net profit and the owner's pay, so you see what owners at your level, or a step ahead, actually keep each month.
+Revenue won't tell you. Two businesses with the same sales can keep very different amounts. Your comps show every line from gross sales down to net profit, so you see what businesses at your level, or a step ahead, actually keep each month.
 
 ## Insights articles in brief
 
