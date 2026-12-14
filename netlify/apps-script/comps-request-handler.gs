@@ -182,7 +182,6 @@ function channelPhrase(c) {
   if (k === 'marketplaces') return 'selling mostly on marketplaces';
   if (k === 'wholesale') return 'selling mostly to stores and distributors';
   if (k === 'blended') return 'selling across several channels';
-  if (k === 'ads, affiliate or clients') return 'earning from ads, affiliate links or clients';
   return 'selling mostly on ' + c.replace(/ \(.*\)$/, '').replace(/^My own/, 'your own');
 }
 
